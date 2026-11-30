@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pipets | Sistema de diseño</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo/isotipo-circular-verde.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Quicksand:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<style>
+  .ds-intro { padding-block: var(--space-7) var(--space-6); display: grid; gap: var(--space-4); }
+  .ds-intro h1 { font-size: var(--text-2xl); }
+  .ds-bloque { padding-block: var(--space-7); border-top: 1px solid var(--color-borde); display: grid; gap: var(--space-5); }
+  .ds-bloque > h2 { font-size: var(--text-xl); }
+  .ds-nota { font-size: var(--text-sm); color: var(--color-carbon-70); max-width: var(--ancho-texto); }
+  .ds-colores { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4); }
+  .ds-color { display: grid; gap: var(--space-2); font-size: var(--text-sm); min-width: 0; }
+  .ds-color__muestra { aspect-ratio: 3 / 2; border-radius: var(--radius-md); border: 1px solid var(--color-borde); }
+  .ds-color strong { font-family: var(--font-titulos); font-size: var(--text-base); }
+  .ds-color code { font-size: var(--text-xs); color: var(--color-carbon-70); }
+  .ds-derivados { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .ds-derivado { display: grid; gap: 4px; width: 92px; font-size: 11px; color: var(--color-carbon-70); }
+  .ds-derivado span:first-child { height: 44px; border-radius: var(--radius-sm); border: 1px solid var(--color-borde); }
+  .ds-tipo { display: grid; gap: var(--space-4); }
+  .ds-tipo__fila { display: grid; gap: var(--space-1); padding-bottom: var(--space-4); border-bottom: 1px dashed var(--color-borde); min-width: 0; }
+  .ds-tipo__meta { font-size: var(--text-xs); color: var(--color-carbon-70); letter-spacing: 0.02em; }
+  .ds-fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+  .ds-panel { padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-superficie); border: 1px solid var(--color-borde); display: grid; gap: var(--space-4); }
+  .ds-panel--salvia { background: var(--color-salvia); border-color: var(--color-salvia); }
+  .ds-logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); }
+  .ds-logo { display: grid; place-items: center; min-height: 170px; padding: var(--space-6); border-radius: var(--radius-lg); border: 1px solid var(--color-borde); }
+  .ds-logo img { max-height: 90px; width: auto; }
+  .ds-logo--verde { background: var(--color-salvia); border-color: var(--color-salvia); }
+  .ds-logo--marfil { background: var(--color-marfil); }
+  .ds-logo--blanco { background: var(--color-superficie); }
+  .ds-pie-logo { font-size: var(--text-xs); color: var(--color-carbon-70); margin-top: var(--space-2); }
+  .ds-medidas { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--space-4); font-size: var(--text-sm); }
+  .ds-medida { display: grid; gap: var(--space-2); justify-items: start; }
+  .ds-radio { width: 72px; height: 72px; background: var(--color-salvia-100); border: 1.5px solid var(--color-salvia); }
+  .ds-sombra { width: 100%; height: 72px; border-radius: var(--radius-md); background: var(--color-superficie); }
+  .ds-espacio { height: 16px; background: var(--color-arena); border-radius: 4px; }
+  .ds-tabla { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .ds-tabla th, .ds-tabla td { text-align: left; padding: var(--space-3); border-bottom: 1px solid var(--color-borde); vertical-align: top; }
+  .ds-tabla th { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--color-carbon-70); font-weight: var(--peso-semi); }
+  .ds-scroll { overflow-x: auto; }
+  .ds-grid-2 { display: grid; gap: var(--space-5); }
+  @media (min-width: 800px) { .ds-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ds-ok { color: var(--color-salvia-texto); font-weight: var(--peso-semi); }
+  .ds-no { color: var(--color-pendiente); font-weight: var(--peso-semi); }
+</style>
+</head>
+<body>
+
+<div class="barra-prototipo">
+  <div class="contenedor">
+    <span><strong>Prototipo Pipets</strong> · Fase A · borrador para revisión</span>
+    <nav aria-label="Páginas del prototipo">
+      <a href="index.html">Inicio</a>
+      <a href="sistema.html" aria-current="page">Sistema de diseño</a>
+    </nav>
+  </div>
+</div>
+
+<main class="contenedor">
+  <header class="ds-intro">
+    <p class="etiqueta">Sistema de diseño · v0.1</p>
+    <h1>Las piezas con las que se construye Pipets</h1>
+    <p class="bajada">Colores, tipografía, medidas y componentes. Todo el sitio sale de estos valores, así se ve igual en cada página. En Shopify quedarán como ajustes editables del tema.</p>
+  </header>
+
+  <section class="ds-bloque" aria-labelledby="ds-logo">
+    <h2 id="ds-logo">Logo</h2>
+    <p class="ds-nota">Archivos originales de <code>logo/</code>, usados tal cual. Zona de aire mínima: el alto de la "P" alrededor del logo. Tamaño mínimo: 96 px de ancho para el logo completo y 32 px para el isotipo.</p>
+    <div class="ds-logos">
+      <div><div class="ds-logo ds-logo--blanco"><img src="assets/logo/pipets-color.svg" alt="Logo Pipets a color" width="550" height="258"></div><p class="ds-pie-logo">pipets-color.svg · uso principal</p></div>
+      <div><div class="ds-logo ds-logo--marfil"><img src="assets/logo/pipets-sobre-marfil.svg" alt="Logo Pipets sobre marfil" width="550" height="258"></div><p class="ds-pie-logo">pipets-sobre-marfil.svg</p></div>
+      <div><div class="ds-logo ds-logo--verde"><img src="assets/logo/pipets-sobre-verde.svg" alt="Logo Pipets sobre verde" width="550" height="258"></div><p class="ds-pie-logo">pipets-sobre-verde.svg · footer y fondos salvia</p></div>
+      <div><div class="ds-logo ds-logo--blanco"><img src="assets/logo/isotipo-circular-verde.svg" alt="Isotipo Pipets" width="90" height="90" style="width:90px"></div><p class="ds-pie-logo">isotipo-circular-verde.svg · avatar, favicon, sellos</p></div>
+    </div>
+  </section>
+
+  <section class="ds-bloque" aria-labelledby="ds-color">
+    <h2 id="ds-color">Color</h2>
+    <div class="ds-colores">
+      <div class="ds-color"><span class="ds-color__muestra" style="background:var(--color-salvia)"></span><strong>Verde Salvia Profundo</strong><code>#65745A · --color-salvia</code><span>Principal: botones, footer, bandas.</span></div>
+      <div class="ds-color"><span class="ds-color__muestra" style="background:var(--color-marfil)"></span><strong>Marfil Cálido</strong><code>#F5F0E7 · --color-marfil</code><span>Fondo general.</span></div>
+      <div class="ds-color"><span class="ds-color__muestra" style="background:var(--color-arena)"></span><strong>Arena Natural</strong><code>#C9B69A · --color-arena</code><span>Acentos. Nunca como color de texto.</span></div>
+      <div class="ds-color"><span class="ds-color__muestra" style="background:var(--color-carbon)"></span><strong>Carbón Orgánico</strong><code>#343A33 · --color-carbon</code><span>Texto y botón secundario.</span></div>
+    </div>
+    <p class="ds-nota">Tonos derivados para estados, bordes y fondos alternos:</p>
+    <div class="ds-derivados">
+      <span class="ds-derivado"><span style="background:var(--color-salvia-700)"></span><span>salvia-700 · hover</span></span>
+      <span class="ds-derivado"><span style="background:var(--color-salvia-texto)"></span><span>salvia-texto</span></span>
+      <span class="ds-derivado"><span style="background:var(--color-salvia-100)"></span><span>salvia-100</span></span>
+      <span class="ds-derivado"><span style="background:var(--color-marfil-200)"></span><span>marfil-200 · alterno</span></span>
+      <span class="ds-derivado"><span style="background:var(--color-superficie)"></span><span>superficie · tarjetas</span></span>
+      <span class="ds-derivado"><span style="background:var(--color-arena-300)"></span><span>arena-300</span></span>
+      <span class="ds-derivado"><span style="background:var(--color-borde)"></span><span>borde</span></span>
+      <span class="ds-derivado"><span style="background:var(--color-carbon-70)"></span><span>carbón-70 · texto 2°</span></span>
+      <span class="ds-derivado"><span style="background:var(--color-sobre-salvia)"></span><span>sobre-salvia · texto chico en verde</span></span>
+    </div>
+    <div class="ds-scroll">
+      <table class="ds-tabla">
+        <thead><tr><th>Combinación</th><th>Contraste</th><th>Uso permitido</th></tr></thead>
+        <tbody>
+          <tr><td>Carbón sobre marfil</td><td>10,3 : 1</td><td class="ds-ok">Todo texto</td></tr>
+          <tr><td>Carbón-70 sobre marfil</td><td>5,6 : 1</td><td class="ds-ok">Texto secundario</td></tr>
+          <tr><td>Salvia-texto sobre marfil</td><td>6,3 : 1</td><td class="ds-ok">Enlaces y etiquetas pequeñas</td></tr>
+          <tr><td>Marfil sobre salvia</td><td>4,4 : 1</td><td>Solo texto grande (19 px bold o más): botones y títulos</td></tr>
+          <tr><td>Marfil claro sobre salvia</td><td>4,9 : 1</td><td class="ds-ok">Texto chico en footer y bandas verdes</td></tr>
+          <tr><td>Arena sobre marfil</td><td>1,7 : 1</td><td class="ds-no">Solo decoración, nunca texto</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ds-nota"><strong>Nota de accesibilidad:</strong> el texto marfil sobre el salvia de marca queda justo bajo el mínimo AA para texto chico (4,5 : 1). Por eso el botón principal usa Quicksand bold a 19 px, que cuenta como "texto grande" y cumple. Para texto chico sobre verde (footer, bandas) usamos un marfil más claro, #FFFDF9, que cumple. Ningún color de marca cambia.</p>
+  </section>
+
+  <section class="ds-bloque" aria-labelledby="ds-tipo">
+    <h2 id="ds-tipo">Tipografía</h2>
+    <p class="ds-nota">Quicksand (600 y 700) para títulos y botones; DM Sans (400, 500 y 600) para texto. Dos familias, solo los pesos necesarios, carga con <code>font-display: swap</code>. <span class="pendiente">[Propuesta a validar]</span></p>
+    <div class="ds-tipo">
+      <div class="ds-tipo__fila"><span class="ds-tipo__meta">Titular · Quicksand 700 · 36 → 64 px</span><p style="font-family:var(--font-titulos);font-weight:700;font-size:var(--text-3xl);line-height:var(--leading-tight)">Cuidar mejor</p></div>
+      <div class="ds-tipo__fila"><span class="ds-tipo__meta">Título de sección · Quicksand 700 · 28 → 40 px</span><p style="font-family:var(--font-titulos);font-weight:700;font-size:var(--text-2xl);line-height:var(--leading-tight)">Empieza por su etapa de vida</p></div>
+      <div class="ds-tipo__fila"><span class="ds-tipo__meta">Subtítulo · Quicksand 700 · 22 → 26 px</span><p style="font-family:var(--font-titulos);font-weight:700;font-size:var(--text-xl)">Alimento para perros</p></div>
+      <div class="ds-tipo__fila"><span class="ds-tipo__meta">Etiqueta · DM Sans 600 · 13 px · mayúsculas</span><p class="etiqueta">Cómo elegimos</p></div>
+      <div class="ds-tipo__fila"><span class="ds-tipo__meta">Cuerpo · DM Sans 400 · 16 px · interlineado 1,6</span><p style="max-width:var(--ancho-texto)">Tu animal es familia. Elegimos con criterio lo mejor para su día a día, para que cuidar sea fácil.</p></div>
+      <div class="ds-tipo__fila"><span class="ds-tipo__meta">Nota · DM Sans 400 · 14 px · carbón-70</span><p style="font-size:var(--text-sm);color:var(--color-carbon-70)">Las porciones las indica cada fabricante.</p></div>
+    </div>
+  </section>
+
+  <section class="ds-bloque" aria-labelledby="ds-botones">
+    <h2 id="ds-botones">Botones y enlaces</h2>
+    <p class="ds-nota">Un solo botón principal por pantalla. Forma de píldora, alto mínimo de 44 px para tocar cómodo con el dedo.</p>
+    <div class="ds-grid-2">
+      <div class="ds-panel">
+        <div class="ds-fila">
+          <button class="boton boton--principal" type="button">Agregar al carrito</button>
+          <button class="boton boton--secundario" type="button">Ver detalles</button>
+        </div>
+        <div class="ds-fila">
+          <button class="boton boton--secundario boton--chico" type="button">Agregar</button>
+          <a class="enlace-flecha" href="#ds-botones">Cómo elegimos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="ds-panel ds-panel--salvia">
+        <div class="ds-fila">
+          <button class="boton boton--claro" type="button">Conoce nuestro criterio</button>
+          <button class="boton boton--borde-claro" type="button">Secundario</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-bloque" aria-labelledby="ds-form">
+    <h2 id="ds-form">Chips, insignias y formularios</h2>
+    <div class="ds-grid-2">
+      <div class="ds-panel">
+        <div class="chips" role="group" aria-label="Ejemplo de chips">
+          <button class="chip" type="button" aria-pressed="true">Cachorro</button>
+          <button class="chip" type="button" aria-pressed="false">Adulto</button>
+          <button class="chip" type="button" aria-pressed="false">Senior</button>
+        </div>
+        <div class="ds-fila">
+          <span class="insignia">Alimento</span>
+          <span class="insignia insignia--arena">Próximamente</span>
+          <span class="pendiente">[PENDIENTE: dato faltante]</span>
+        </div>
+      </div>
+      <form class="ds-panel" onsubmit="event.preventDefault()">
+        <div class="campo">
+          <label for="ds-correo">Correo</label>
+          <input class="input" id="ds-correo" type="email" placeholder="tu@correo.cl">
+          <span class="campo__ayuda">Te enviaremos la confirmación del pedido.</span>
+        </div>
+        <div class="campo">
+          <label for="ds-comuna">Comuna</label>
+          <select class="select" id="ds-comuna"><option>Elige tu comuna</option><option>Ñuñoa</option><option>Providencia</option></select>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="ds-bloque" aria-labelledby="ds-tarjetas">
+    <h2 id="ds-tarjetas">Tarjetas</h2>
+    <p class="ds-nota">Los bloques arena marcan dónde va una foto propia. Nunca se reemplazan por imágenes de banco.</p>
+    <ul class="grilla-productos" role="list">
+      <li class="producto">
+        <div class="foto foto--cuadrada" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia]</span></div>
+        <div class="producto__info">
+          <p class="producto__marca">Marca</p>
+          <h3 class="producto__nombre">Nombre del producto</h3>
+          <p class="producto__formato">Formato · tamaño</p>
+          <p class="producto__precio precio">$ 00.000</p>
+        </div>
+        <button class="boton boton--secundario boton--chico boton--bloque" type="button">Agregar</button>
+      </li>
+      <li class="producto">
+        <div class="foto foto--cuadrada" aria-hidden="true"></div>
+        <div class="producto__info">
+          <p class="producto__marca">Marca</p>
+          <h3 class="producto__nombre">Tarjeta sin nota</h3>
+          <p class="producto__formato">Formato · tamaño</p>
+          <p class="producto__precio precio">$ 00.000</p>
+        </div>
+        <button class="boton boton--secundario boton--chico boton--bloque" type="button">Agregar</button>
+      </li>
+    </ul>
+  </section>
+
+  <section class="ds-bloque" aria-labelledby="ds-medidas">
+    <h2 id="ds-medidas">Radios, sombras y espaciado</h2>
+    <div class="ds-medidas">
+      <div class="ds-medida"><span class="ds-radio" style="border-radius:var(--radius-sm)"></span>12 px · campos</div>
+      <div class="ds-medida"><span class="ds-radio" style="border-radius:var(--radius-md)"></span>16 px · tarjetas</div>
+      <div class="ds-medida"><span class="ds-radio" style="border-radius:var(--radius-lg)"></span>24 px · fotos y bloques</div>
+      <div class="ds-medida"><span class="ds-radio" style="border-radius:var(--radius-pill);width:120px"></span>píldora · botones</div>
+    </div>
+    <div class="ds-medidas">
+      <div class="ds-medida" style="justify-items:stretch"><span class="ds-sombra" style="box-shadow:var(--shadow-suave)"></span>Sombra suave</div>
+      <div class="ds-medida" style="justify-items:stretch"><span class="ds-sombra" style="box-shadow:var(--shadow-elevada)"></span>Sombra elevada · paneles</div>
+    </div>
+    <div class="ds-medidas">
+      <div class="ds-medida" style="justify-items:stretch"><span class="ds-espacio" style="width:8px"></span>8 px</div>
+      <div class="ds-medida" style="justify-items:stretch"><span class="ds-espacio" style="width:16px"></span>16 px</div>
+      <div class="ds-medida" style="justify-items:stretch"><span class="ds-espacio" style="width:24px"></span>24 px</div>
+      <div class="ds-medida" style="justify-items:stretch"><span class="ds-espacio" style="width:32px"></span>32 px</div>
+      <div class="ds-medida" style="justify-items:stretch"><span class="ds-espacio" style="width:48px"></span>48 px</div>
+      <div class="ds-medida" style="justify-items:stretch"><span class="ds-espacio" style="width:64px"></span>64 px</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="contenedor footer__legal">
+    <span>© 2026 JQP SpA · Pipets</span>
+    <span>Sistema de diseño v0.1 · borrador</span>
+  </div>
+</footer>
+</body>
+</html>

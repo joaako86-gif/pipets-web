@@ -1,0 +1,148 @@
+/* ==========================================================================
+   PIPETS · SECCIONES DEL INICIO
+   Cada bloque = una sección editable en Shopify (sections/*.liquid).
+   ========================================================================== */
+
+/* ---------- Hero · sections/hero.liquid ---------- */
+.hero { padding-block: var(--space-6) var(--space-seccion); overflow-x: clip; }
+.hero__grid { display: grid; gap: var(--space-7); align-items: center; }
+.hero__texto { display: grid; gap: var(--space-5); justify-items: start; }
+.hero__titulo { max-width: 13ch; }
+.hero__bajada { font-size: var(--text-md); color: var(--color-carbon-70); max-width: 32rem; }
+.hero__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+.hero__visual { position: relative; isolation: isolate; }
+.hero__visual::before {
+  /* Círculo salvia suave: eco del isotipo circular, sin repetir la huella */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 78%;
+  aspect-ratio: 1;
+  right: -8%;
+  top: -6%;
+  border-radius: 50%;
+  background: var(--color-salvia-100);
+}
+.hero__visual .foto { box-shadow: var(--shadow-suave); }
+.hero__dato {
+  position: absolute;
+  left: var(--space-4);
+  bottom: calc(-1 * var(--space-5));
+  display: grid;
+  gap: 2px;
+  max-width: 15rem;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-superficie);
+  box-shadow: var(--shadow-suave);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+.hero__dato strong { font-family: var(--font-titulos); font-size: var(--text-base); }
+
+@media (min-width: 900px) {
+  .hero { padding-block: var(--space-7) var(--space-seccion); }
+  .hero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--space-8); }
+  .hero__dato { left: calc(-1 * var(--space-6)); top: var(--space-7); bottom: auto; }
+}
+
+/* ---------- Confianza + despacho · sections/confianza.liquid ---------- */
+.confianza { padding-block: 0 var(--space-seccion); }
+.confianza__grid { display: grid; gap: var(--space-5); }
+.confianza__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+.confianza__item { display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
+.confianza__icono {
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--color-salvia-100);
+  color: var(--color-salvia-texto);
+}
+.confianza__icono svg { width: 22px; height: 22px; }
+.confianza__item h3 { font-size: var(--text-base); }
+.confianza__item p { font-size: var(--text-sm); color: var(--color-carbon-70); }
+.confianza .estimador { background: var(--color-superficie); }
+.estimador__titulo { font-family: var(--font-titulos); font-size: var(--text-lg); font-weight: var(--peso-bold); }
+
+@media (min-width: 900px) {
+  .confianza__grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+  .confianza__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- Colecciones destacadas · sections/colecciones-destacadas.liquid ---------- */
+.colecciones { display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .colecciones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {
+  .colecciones { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .colecciones > :nth-child(1) { grid-column: span 3; }  /* Alimento perros: motor de ventas */
+  .colecciones > :nth-child(2) { grid-column: span 3; }
+  .colecciones > :nth-child(n+3) { grid-column: span 2; }
+}
+
+/* ---------- Alimento por etapa · sections/alimento-por-etapa.liquid ---------- */
+.etapas { display: grid; gap: var(--space-6); }
+.etapas__selector { display: grid; gap: var(--space-4); }
+.etapas__panel {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+}
+.etapas__panel h3 { font-size: var(--text-xl); }
+.etapas__panel p { color: var(--color-carbon-70); }
+.etapas__claves { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.etapas__claves li { display: grid; grid-template-columns: 22px 1fr; gap: var(--space-3); font-size: var(--text-sm); }
+.etapas__claves svg { width: 20px; height: 20px; color: var(--color-salvia-texto); margin-top: 2px; }
+.etapas__nota { font-size: var(--text-xs); color: var(--color-carbon-70); }
+@media (min-width: 900px) {
+  .etapas { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-8); align-items: start; }
+  .etapas__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); padding: var(--space-6); align-items: start; }
+  .etapas__panel .foto { grid-row: span 2; }
+}
+
+/* ---------- Cómo elegimos · sections/como-elegimos.liquid ---------- */
+.criterios { display: grid; gap: var(--space-6); counter-reset: criterio; }
+.criterio { display: grid; gap: var(--space-3); padding-top: var(--space-5); border-top: 1px solid rgba(245, 240, 231, 0.3); min-width: 0; }
+.criterio__marca {
+  /* Los criterios son un filtro en orden: primero la ficha, luego el uso, luego el catálogo */
+  counter-increment: criterio;
+  font-family: var(--font-titulos);
+  font-size: var(--text-sm);
+  font-weight: var(--peso-bold);
+  color: var(--color-sobre-salvia);
+}
+.criterio__marca::before { content: "Filtro " counter(criterio); }
+.criterio h3 { font-size: var(--text-xl); }
+.criterio p { color: var(--color-sobre-salvia); }
+.como-elegimos__pie { margin-top: var(--space-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+@media (min-width: 900px) { .criterios { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7); } }
+
+/* ---------- Guías · sections/guias-destacadas.liquid ---------- */
+.guias { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .guias { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); } }
+.guia { display: grid; gap: var(--space-3); align-content: start; color: var(--color-carbon); text-decoration: none; min-width: 0; }
+.guia .foto { border-radius: var(--radius-md); }
+.guia__meta { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.guia h3 { font-size: var(--text-lg); }
+.guia p { font-size: var(--text-sm); color: var(--color-carbon-70); }
+.guia:hover h3 { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1.5px; }
+
+/* ---------- Asesoría · sections/asesoria.liquid ---------- */
+.asesoria {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+}
+.asesoria h2 { font-size: var(--text-xl); }
+.asesoria p { color: var(--color-carbon-70); max-width: 34rem; }
+.asesoria__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+.asesoria__dato { font-size: var(--text-sm); color: var(--color-carbon-70); }
+@media (min-width: 900px) {
+  .asesoria { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-6); padding: var(--space-6) var(--space-7); }
+}
+.asesoria__isotipo { width: 64px; height: 64px; }
