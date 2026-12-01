@@ -102,3 +102,8 @@ Proveedores, productos y precios · fotos propias · teléfono y correo comercia
 - **Fotos:** bloques arena con nota `[PENDIENTE: foto propia · …]`. Sin imágenes de banco ni IA para producto.
 - **Secciones ocultas** hasta tener datos reales: reseñas y recompra/suscripción.
 - **Despacho:** lógica en `prototipo/assets/js/config.js` (zonaPropia, courier, gratisDesde). Vacía = muestra `[PENDIENTE]`.
+- **01-12-2026 · Alcance ampliado (decisión de Joaquín):** Pipets no se cierra a ninguna línea: alimento para distintas especies (motor de ventas), alimentación variada y accesorios; medicina veterinaria quizás más adelante, previa revisión de requisitos SAG (expendio inscrito, director técnico, solo venta libre). Reemplaza lo de la sección 2 sobre accesorios como "segunda línea".
+- **Especies:** se lanza con perros y gatos. Conejos, hámsters, tortugas, caballos y otros se activan semana a semana según stock y proveedores que Joaquín vaya confirmando. El sitio debe permitir agregar una especie sin rediseñar.
+- **Antes de Shopify:** la tienda se abre solo con requisitos legales, proveedores, bodega, despacho y pedidos de prueba resueltos. Plan y checklist en el doc "Pipets · Plan de lanzamiento" (https://claude.ai/artifact/6rFuu9tnZQExGQGnBu3CNV).
+- **Camioneta:** Joaquín evalúa crédito para una camioneta como aporte a JQP SpA; pendiente decidir con contador si se compra a nombre de la empresa (IVA recuperable) o se aporta.
+- **No fraccionar ni reenvasar alimento** (implica inscripción como envasador ante SAG). No importar alimento al inicio; accesorios sí.
