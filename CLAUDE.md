@@ -107,3 +107,6 @@ Proveedores, productos y precios · fotos propias · teléfono y correo comercia
 - **Antes de Shopify:** la tienda se abre solo con requisitos legales, proveedores, bodega, despacho y pedidos de prueba resueltos. Plan y checklist en el doc "Pipets · Plan de lanzamiento" (https://claude.ai/artifact/6rFuu9tnZQExGQGnBu3CNV).
 - **Camioneta:** Joaquín evalúa crédito para una camioneta como aporte a JQP SpA; pendiente decidir con contador si se compra a nombre de la empresa (IVA recuperable) o se aporta.
 - **No fraccionar ni reenvasar alimento** (implica inscripción como envasador ante SAG). No importar alimento al inicio; accesorios sí.
+- **01-12-2026 · Especies objetivo:** perros, gatos, hámsters, tortugas, peces y otros (alimento + accesorios para cada uno). A largo plazo, línea boutique con productos importados de China con marca Pipets. Siempre de menos a más.
+- **Contenido Instagram:** se generan como código (`contenido/instagram/<lote>/piezas.py` → `scripts/carruseles.py` → PNG 1080×1350) con la marca exacta y sin créditos de IA. Revisión en https://claude.ai/artifact/PNb6weDT3rbB9VnZXiYhZf. Programación vía Metricool cuando la marca Pipets esté agregada allí. Fotos de producto siempre reales.
+- **Primera venta / verificación de actividades:** solo con documentos reales (factura de compra al proveedor y ventas reales con boleta). Nunca ventas ficticias.
