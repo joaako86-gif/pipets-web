@@ -50,6 +50,23 @@ font-family:'Quicksand',sans-serif;font-weight:700;font-size:84px}
 FLECHA = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 
+def huella(tam, derecha, abajo, rot, color, opacidad):
+    """Huella suave (4 dedos + almohadilla), mismo lenguaje redondeado del isotipo."""
+    return (f'<svg class="huella" viewBox="0 0 100 100" style="position:absolute;z-index:1;width:{tam}px;height:{tam}px;'
+            f'right:{derecha}px;bottom:{abajo}px;transform:rotate({rot}deg);opacity:{opacidad}" aria-hidden="true">'
+            f'<g fill="{color}"><path d="M50 52c-15 0-28 13-28 26 0 11 10 16 28 16s28-5 28-16c0-13-13-26-28-26z"/>'
+            '<ellipse cx="17" cy="42" rx="9" ry="12" transform="rotate(-22 17 42)"/>'
+            '<ellipse cx="36" cy="22" rx="9.5" ry="13" transform="rotate(-8 36 22)"/>'
+            '<ellipse cx="64" cy="22" rx="9.5" ry="13" transform="rotate(8 64 22)"/>'
+            '<ellipse cx="83" cy="42" rx="9" ry="12" transform="rotate(22 83 42)"/></g></svg>')
+
+
+HUELLA_PIE = ('<svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true" style="vertical-align:-4px;margin-left:10px">'
+              '<g fill="#C9B69A"><path d="M50 52c-15 0-28 13-28 26 0 11 10 16 28 16s28-5 28-16c0-13-13-26-28-26z"/>'
+              '<ellipse cx="17" cy="42" rx="9" ry="12" transform="rotate(-22 17 42)"/><ellipse cx="36" cy="22" rx="9.5" ry="13" transform="rotate(-8 36 22)"/>'
+              '<ellipse cx="64" cy="22" rx="9.5" ry="13" transform="rotate(8 64 22)"/><ellipse cx="83" cy="42" rx="9" ry="12" transform="rotate(22 83 42)"/></g></svg>')
+
+
 def lamina_html(l, i, total):
     tipo = l["tipo"]
     fondo = "salvia" if tipo in ("portada", "cierre") else "marfil"
@@ -58,16 +75,16 @@ def lamina_html(l, i, total):
     ultima = i == total
     pie_der = "" if ultima else f'<span class="desliza">Desliza {FLECHA}</span>'
     if tipo == "portada":
-        deco = '<div class="circulo" style="width:760px;height:760px;right:-260px;bottom:-240px;background:var(--salvia-700)"></div>'
+        deco = '<div class="circulo" style="width:760px;height:760px;right:-260px;bottom:-240px;background:var(--salvia-700)"></div>' + huella(340, 90, 120, -18, '#F5F0E7', 0.14)
         centro = f'<p class="etq">{e("etiqueta")}</p><h1>{e("titulo")}</h1>'
     elif tipo == "texto":
-        deco = '<div class="circulo" style="width:560px;height:560px;right:-220px;bottom:-200px;background:var(--salvia-100)"></div>'
+        deco = '<div class="circulo" style="width:560px;height:560px;right:-220px;bottom:-200px;background:var(--salvia-100)"></div>' + huella(150, 85, 165, -18, '#65745A', 0.2)
         centro = f'<p class="etq">{e("etiqueta")}</p><h2>{e("titulo")}</h2><p class="txt">{e("cuerpo")}</p>'
     elif tipo == "filtro":
-        deco = '<div class="circulo" style="width:560px;height:560px;right:-220px;bottom:-200px;background:var(--salvia-100)"></div>'
+        deco = '<div class="circulo" style="width:560px;height:560px;right:-220px;bottom:-200px;background:var(--salvia-100)"></div>' + huella(150, 85, 165, 16, '#65745A', 0.2)
         centro = f'<div class="num">{e("numero")}</div><h2>{e("titulo")}</h2><p class="txt">{e("cuerpo")}</p>'
     else:  # cierre
-        deco = '<div class="circulo" style="width:640px;height:640px;right:-240px;bottom:-260px;background:var(--salvia-700)"></div>'
+        deco = '<div class="circulo" style="width:640px;height:640px;right:-240px;bottom:-260px;background:var(--salvia-700)"></div>' + huella(220, 90, 120, 14, '#F5F0E7', 0.14)
         centro = f'<h2>{e("titulo")}</h2><p class="txt">{e("cuerpo")}</p>'
     return f"""<!doctype html><html lang="es-CL"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Quicksand:wght@600;700&display=block">
@@ -75,7 +92,7 @@ def lamina_html(l, i, total):
 <div class="l {fondo} {tipo}">{deco}
 <div class="cab"><img src="{logo}" alt="Pipets"><span class="cont">{i}/{total}</span></div>
 <div class="cuerpo-l">{centro}</div>
-<div class="pie"><span>@pipets.cl</span>{pie_der}</div>
+<div class="pie"><span>@pipets.cl{HUELLA_PIE}</span>{pie_der}</div>
 </div></body></html>"""
 
 
