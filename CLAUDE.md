@@ -116,3 +116,5 @@ Proveedores, productos y precios · fotos propias · teléfono y correo comercia
 - **24-12-2026 · Fase B del prototipo:** 9 páginas (inicio, colección, ficha, pago simulado, ¿cuánto dura?, quiénes somos, cómo elegimos, preguntas, contacto). Se editan en `prototipo/_src/` y se arman con `python3 scripts/construir.py`. Productos y precios de venta en `prototipo/assets/js/productos.js`; los de `ej: true` son ejemplos hasta tener proveedor de sacos.
 - **Diferenciación propuesta:** "Te avisamos antes de que se acabe": se calcula la duración del alimento (kilos y gramos al día) y se escribe una semana antes. No es suscripción: nada se cobra sin confirmación.
 - **Costos de proveedores:** nunca en este repositorio; viven en el Sistema Pipets.
+- **24-12-2026 · Fotos de ambiente:** 8 imágenes creadas con IA (Higgsfield, 6,75 créditos, aprobadas por Joaquín) en `prototipo/assets/img/`. Solo ambiente: sin productos ni clientes. La portada se cambia por la mascota oficial y los ganchos por reels propios.
+- **Mascota:** se elige entre los animales de Joaquín (Goku, Bombón y Lunita) a partir de sus fotos. No usar "Goku" como nombre público (marca de terceros).

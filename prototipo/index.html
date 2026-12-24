@@ -37,7 +37,7 @@
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
 
-<div class="barra-prototipo"><div class="contenedor"><span><strong>Prototipo Pipets</strong> · Fase B · no es la tienda real</span><nav aria-label="Páginas del prototipo"><a href="index.html">Inicio</a><a href="sistema.html">Sistema de diseño</a></nav></div></div>
+<div class="barra-prototipo"><div class="contenedor"><span><strong>Prototipo Pipets</strong> · Fase B · fotos de ambiente creadas con IA</span><nav aria-label="Páginas del prototipo"><a href="index.html">Inicio</a><a href="sistema.html">Sistema de diseño</a></nav></div></div>
 <div class="anuncio"><div class="contenedor">Despacho propio en Santiago y courier a todo Chile · <span class="pendiente">[PENDIENTE: plazo]</span></div></div>
 
 <!-- sections/header.liquid -->
@@ -59,7 +59,7 @@
     <div class="hero__texto"><p class="etiqueta">Para perros y gatos</p><h1 class="hero__titulo" id="hero-titulo">Cuidar mejor también es querer más.</h1>
       <p class="hero__bajada">Tu animal es familia. Elegimos con criterio lo mejor para su día a día, para que cuidar sea fácil.</p>
       <div class="hero__acciones"><a class="boton boton--principal" href="coleccion.html#todo">Ver la tienda</a><a class="enlace-flecha" href="cuanto-dura.html">Calcula cuánto le dura <svg aria-hidden="true"><use href="#i-flecha"/></svg></a></div></div>
-    <div class="hero__visual"><div class="foto foto--retrato" role="img" aria-label="Espacio para la foto del perro de Pipets"><span class="foto__nota">[PENDIENTE: foto propia · el perro de Pipets en casa, con luz natural]</span></div>
+    <div class="hero__visual"><div class="foto foto--retrato foto--viva"><img src="assets/img/hero.webp" alt="Perro descansando junto a la ventana de un departamento" width="1200" height="1500" fetchpriority="high"></div>
       <p class="hero__dato"><strong>Despacho propio en Santiago</strong><span>Llega en <span class="pendiente">[PENDIENTE: plazo]</span></span></p></div>
   </div></section>
 
@@ -67,8 +67,8 @@
   <section class="seccion seccion--alterna" aria-labelledby="t-esp"><div class="contenedor">
     <div class="seccion__cabecera"><h2 id="t-esp">¿Para quién compras hoy?</h2></div>
     <div class="colecciones">
-      <a class="coleccion" href="coleccion.html#perros"><div class="foto foto--ancha" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · perro]</span></div><div class="coleccion__texto"><div><p class="coleccion__titulo">Perros</p><p class="coleccion__bajada">Alimento, premios, paseo y juego</p></div><span class="coleccion__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span></div></a>
-      <a class="coleccion" href="coleccion.html#gatos"><div class="foto foto--ancha" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · gato]</span></div><div class="coleccion__texto"><div><p class="coleccion__titulo">Gatos</p><p class="coleccion__bajada">Alimento, snacks, arena y juego</p></div><span class="coleccion__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span></div></a>
+      <a class="coleccion" href="coleccion.html#perros"><div class="foto foto--ancha"><img src="assets/img/perros.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="coleccion__texto"><div><p class="coleccion__titulo">Perros</p><p class="coleccion__bajada">Alimento, premios, paseo y juego</p></div><span class="coleccion__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span></div></a>
+      <a class="coleccion" href="coleccion.html#gatos"><div class="foto foto--ancha"><img src="assets/img/gatos.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="coleccion__texto"><div><p class="coleccion__titulo">Gatos</p><p class="coleccion__bajada">Alimento, snacks, arena y juego</p></div><span class="coleccion__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span></div></a>
     </div><p class="nota" style="margin-top:var(--space-5)">Muy pronto: hámsters, tortugas, peces y más.</p>
   </div></section>
 
@@ -80,9 +80,19 @@
 
   <!-- sections/cuanto-dura.liquid · diferenciación -->
   <section class="seccion seccion--salvia" aria-labelledby="t-dura"><div class="contenedor dura-banda">
-    <div class="dura-banda__texto"><h2 id="t-dura">Te avisamos antes de que se acabe</h2><p class="bajada">Calculamos cuántos días le dura el saco a tu animal y te escribimos una semana antes. Tú solo respondes que sí.</p><a class="boton boton--claro" href="cuanto-dura.html">Cómo funciona el aviso</a></div>
+    <div class="foto dura-banda__foto"><img src="assets/img/plato.webp" alt="Perro sentado junto a su plato vacío, mirando a la cámara" width="1200" height="1500" loading="lazy"></div>
+    <div class="dura-banda__texto"><p class="dura-banda__gancho">«¿Y mi comida?»</p><h2 id="t-dura">Te avisamos antes de que se acabe</h2><p class="bajada">Calculamos cuántos días le dura el saco a tu animal y te escribimos una semana antes. Tú solo respondes que sí.</p><a class="boton boton--claro" href="cuanto-dura.html">Cómo funciona el aviso</a></div>
     <form class="dura" data-calculo><div class="dura__campos"><label>Kilos del saco<input class="input" id="h-kg" name="kg" type="number" min="0" step="any" inputmode="decimal" value="18"></label><label>Gramos al día<input class="input" id="h-gr" name="gr" type="number" min="1" inputmode="numeric" value="300"></label></div><p class="dura__res js-dura" role="status"></p><p class="nota">Los gramos al día están en la tabla del envase, según su peso.</p></form>
   </div></section>
+
+  <!-- sections/ganchos.liquid · cada tarjeta se reemplaza por un reel propio -->
+  <section class="seccion seccion--alterna" aria-labelledby="t-gan"><div class="contenedor">
+    <div class="seccion__cabecera"><h2 id="t-gan">Te suena conocido</h2></div>
+    <ul class="ganchos" role="list" tabindex="0" aria-label="Situaciones de la vida con animales">
+      <li class="gancho"><button type="button" class="gancho__cara" aria-expanded="false" aria-controls="g1"><img src="assets/img/gancho-sonido.webp" alt="Gato asomado detrás de una puerta" width="800" height="1422" loading="lazy"><span class="gancho__t">Tu gato reconoce este sonido desde la otra pieza</span><span class="gancho__mas" aria-hidden="true"></span></button><div class="gancho__resp" id="g1" hidden><p>Es un Churu abriéndose. Cuesta desde $680 el tubito en el envase de 50.</p><a class="boton boton--claro boton--chico" href="coleccion.html#gatos">Ver snacks para gatos</a></div></li>
+      <li class="gancho"><button type="button" class="gancho__cara" aria-expanded="false" aria-controls="g2"><img src="assets/img/gancho-pelo.webp" alt="Perro durmiendo en un sofá verde con pelos" width="800" height="1422" loading="lazy"><span class="gancho__t">¿De quién es el sofá en tu casa?</span><span class="gancho__mas" aria-hidden="true"></span></button><div class="gancho__resp" id="g2" hidden><p>Del que más pelo deja. Zeropelo es para sacarlo de sillones, ropa y alfombras.</p><a class="boton boton--claro boton--chico" href="producto.html#ZP0695">Ver Zeropelo</a></div></li>
+      <li class="gancho"><button type="button" class="gancho__cara" aria-expanded="false" aria-controls="g3"><img src="assets/img/gancho-juguete.webp" alt="Perro sentado entre el relleno de un peluche roto" width="800" height="1422" loading="lazy"><span class="gancho__t">¿Cuánto le dura un juguete nuevo?</span><span class="gancho__mas" aria-hidden="true"></span></button><div class="gancho__resp" id="g3" hidden><p>Si la respuesta es "una tarde", mira los de goma y los extra durables. Ninguno es indestructible.</p><a class="boton boton--claro boton--chico" href="coleccion.html#juguete">Ver juguetes</a></div></li>
+    </ul></div></section>
 
   <!-- sections/confianza.liquid -->
   <section class="seccion" aria-label="Por qué comprar en Pipets"><div class="contenedor confianza__grid">
@@ -96,8 +106,9 @@
   </div></section>
 
   <!-- sections/como-elegimos.liquid -->
-  <section class="seccion seccion--alterna" aria-labelledby="t-como"><div class="contenedor criterio-corto">
-    <div><h2 id="t-como">No vendemos todo</h2><p class="bajada">Vendemos lo que podemos explicar y recomendar. Cada producto pasa por la ficha técnica, por la vida real y por un catálogo que se mantiene corto.</p></div><a class="boton boton--secundario" href="como-elegimos.html">Cómo elegimos</a>
+  <section class="seccion como-foto" aria-labelledby="t-como"><div class="contenedor criterio-corto criterio-corto--foto">
+    <div class="foto foto--ancha"><img src="assets/img/juntos.webp" alt="Un perro y un gato durmiendo juntos" width="1200" height="800" loading="lazy"></div>
+    <div><h2 id="t-como">No vendemos todo</h2><p class="bajada">Vendemos lo que podemos explicar y recomendar. Cada producto pasa por la ficha técnica, por la vida real y por un catálogo que se mantiene corto.</p><a class="boton boton--secundario" href="como-elegimos.html">Cómo elegimos</a></div>
   </div></section>
 </main>
 

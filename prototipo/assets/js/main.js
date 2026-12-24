@@ -200,5 +200,13 @@
       $("#pago-lleno").hidden = true; $("#listo").hidden = false; carro = []; pintarCarro(); pf.reset(); scrollTo(0, 0); $("#listo h1").focus();
     });
   }
+  /* ---------- 10. Ganchos: al tocar, la foto responde ---------- */
+  $$(".gancho__cara").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var si = b.getAttribute("aria-expanded") !== "true";
+      $$(".gancho__cara").forEach(function (x) { var y = x === b && si; x.setAttribute("aria-expanded", y); document.getElementById(x.getAttribute("aria-controls")).hidden = !y; x.parentNode.classList.toggle("is-abierto", y); });
+      if (si) b.parentNode.scrollIntoView({ block: "nearest", inline: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  });
   pintarCarro();
 })();
