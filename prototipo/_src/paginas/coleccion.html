@@ -1,0 +1,10 @@
+titulo: Tienda | Pipets
+descripcion: Alimento, snacks, arena, higiene, juguetes y paseo para perros y gatos.
+---
+  <!-- templates/collection.json -->
+  <section class="pagina" aria-labelledby="col-t"><div class="contenedor">
+    <div class="pagina__cab"><h1 id="col-t">Toda la tienda</h1><p class="bajada" id="col-b"></p></div>
+    <nav class="cat-nav" aria-label="Categorías"><a href="#todo" data-col="todo">Todo</a><a href="#perros" data-col="perros">Perros</a><a href="#gatos" data-col="gatos">Gatos</a><a href="#alimento" data-col="alimento">Alimento</a><a href="#snack" data-col="snack">Snacks</a><a href="#arena" data-col="arena">Arena</a><a href="#higiene" data-col="higiene">Higiene</a><a href="#juguete" data-col="juguete">Juguetes</a><a href="#paseo" data-col="paseo">Paseo y descanso</a></nav>
+    <div class="col-barra"><div class="chips" id="col-f" role="group" aria-label="Filtrar por tipo"></div><div class="col-barra__fin"><span class="nota" id="col-n" role="status"></span><label for="col-orden" class="visualmente-oculto">Ordenar</label><select class="select" id="col-orden"><option value="r">Recomendados</option><option value="a">Menor precio</option><option value="b">Mayor precio</option></select></div></div>
+    <ul class="grilla-productos" role="list" id="col"></ul>
+  </div></section>

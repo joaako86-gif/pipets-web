@@ -18,7 +18,7 @@ prototipo/
   assets/css/sections.css    Secciones del inicio
   assets/js/config.js     Datos editables: despacho por comuna, contacto
   assets/js/main.js       Interacciones (menú, carrito, comuna)
-scripts/build-artifact.py Arma la versión publicable del prototipo
+scripts/construir.py      Arma las páginas desde prototipo/_src
 docs/                     Notas por fase
 ```
 
@@ -26,6 +26,6 @@ Cada sección del HTML lleva un comentario con el nombre que tendrá en Shopify 
 
 ## Fases
 - [x] **A** · Sistema de diseño + inicio
-- [ ] **B** · Colecciones, ficha de producto, carrito y checkout simulado, páginas de marca, FAQ
+- [x] **B** · Colecciones, ficha de producto, carrito y checkout simulado, páginas de marca, FAQ
 - [ ] **C** · Políticas (borradores), SEO, accesibilidad, rendimiento
 - [ ] **D** · Tema Shopify, pagos y medición

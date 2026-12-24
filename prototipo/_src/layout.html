@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{titulo}}</title>
+<meta name="claude:search" content="Prototipo de tienda online de mascotas en Chile: inicio, colecciones, ficha de producto, carrito y pago simulado, más una calculadora de cuánto dura el alimento. Se recorre como cliente antes de abrir la tienda. Verde salvia y marfil. También: maqueta de e-commerce, petshop.">
+<meta name="description" content="{{descripcion}}">
+<meta name="theme-color" content="#F5F0E7">
+<link rel="icon" href="assets/logo/isotipo-circular-verde.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Quicksand:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/paginas.css">
+</head>
+<body>
+{{iconos}}
+<a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+<div class="barra-prototipo"><div class="contenedor"><span><strong>Prototipo Pipets</strong> · Fase B · no es la tienda real</span><nav aria-label="Páginas del prototipo"><a href="index.html">Inicio</a><a href="sistema.html">Sistema de diseño</a></nav></div></div>
+<div class="anuncio"><div class="contenedor">Despacho propio en Santiago y courier a todo Chile · <span class="pendiente">[PENDIENTE: plazo]</span></div></div>
+
+<!-- sections/header.liquid -->
+<header class="header"><div class="contenedor header__fila">
+  <button class="boton-icono header__menu-boton" type="button" data-abrir="panel-menu" aria-controls="panel-menu" aria-expanded="false" aria-label="Abrir menú"><svg><use href="#i-menu"/></svg></button>
+  <a class="header__logo" href="index.html" aria-label="Pipets, ir al inicio"><img src="assets/logo/pipets-color.svg" alt="Pipets" width="550" height="258"></a>
+  <nav class="header__nav" aria-label="Principal"><ul role="list">
+    <li><a href="coleccion.html#perros" data-col="perros">Perros</a></li><li><a href="coleccion.html#gatos" data-col="gatos">Gatos</a></li><li><a href="coleccion.html#alimento" data-col="alimento">Alimento</a></li><li><a href="coleccion.html#todo" data-col="todo">Toda la tienda</a></li><li><a href="cuanto-dura.html">¿Cuánto dura?</a></li>
+  </ul></nav>
+  <div class="header__acciones">
+    <a class="boton-icono header__solo-escritorio" href="#" aria-label="Mi cuenta" data-pendiente="La cuenta de cliente la entrega Shopify."><svg><use href="#i-cuenta"/></svg></a>
+    <button class="boton-icono" type="button" data-abrir="panel-carrito" aria-controls="panel-carrito" aria-expanded="false" aria-label="Abrir carrito"><svg><use href="#i-bolsa"/></svg><span class="contador-carrito" data-cantidad="0" aria-hidden="true">0</span></button>
+  </div>
+</div></header>
+
+<main id="contenido">
+{{contenido}}
+</main>
+
+<!-- sections/footer.liquid -->
+<footer class="footer"><div class="contenedor">
+  <div class="footer__grid">
+    <div class="footer__marca"><img src="assets/logo/pipets-sobre-verde.svg" alt="Pipets" width="550" height="258"><p class="footer__frase">Cuidar mejor también es querer más.</p></div>
+    <div class="footer__columnas">
+      <div class="footer__columna"><h2>Tienda</h2><ul role="list"><li><a href="coleccion.html#perros">Perros</a></li><li><a href="coleccion.html#gatos">Gatos</a></li><li><a href="coleccion.html#alimento">Alimento</a></li><li><a href="coleccion.html#snack">Snacks</a></li><li><a href="coleccion.html#arena">Arena</a></li><li><a href="coleccion.html#paseo">Paseo y descanso</a></li></ul></div>
+      <div class="footer__columna"><h2>Pipets</h2><ul role="list"><li><a href="quienes-somos.html">Quiénes somos</a></li><li><a href="como-elegimos.html">Cómo elegimos</a></li><li><a href="cuanto-dura.html">¿Cuánto dura el saco?</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div class="footer__columna"><h2>Ayuda</h2><ul role="list"><li><a href="#" data-pendiente="Las políticas se redactan en la Fase C.">Envíos y plazos</a></li><li><a href="#" data-pendiente="Las políticas se redactan en la Fase C.">Cambios y devoluciones</a></li><li><a href="#" data-pendiente="Las políticas se redactan en la Fase C.">Privacidad</a></li><li><a href="#" data-pendiente="Las políticas se redactan en la Fase C.">Términos y condiciones</a></li><li>Instagram @pipets.cl</li></ul></div>
+    </div>
+  </div>
+  <div class="footer__legal"><span>© 2026 JQP SpA · Pipets</span><span>Precios en pesos chilenos con IVA incluido</span></div>
+</div></footer>
+
+<!-- snippets/menu-drawer.liquid -->
+<div class="capa" aria-hidden="true"></div>
+<aside class="panel panel--izquierda menu-movil" id="panel-menu" aria-label="Menú" aria-hidden="true">
+  <div class="panel__cabecera"><img src="assets/logo/pipets-color.svg" alt="Pipets" width="550" height="258" style="width:110px"><button class="boton-icono" type="button" data-cerrar aria-label="Cerrar menú"><svg><use href="#i-cerrar"/></svg></button></div>
+  <div class="panel__cuerpo">
+    <ul role="list"><li><a href="coleccion.html#perros" data-cerrar>Perros</a></li><li><a href="coleccion.html#gatos" data-cerrar>Gatos</a></li><li><a href="coleccion.html#alimento" data-cerrar>Alimento</a></li><li><a href="coleccion.html#todo" data-cerrar>Toda la tienda</a></li><li><a href="cuanto-dura.html">¿Cuánto dura el saco?</a></li></ul>
+    <ul role="list" class="menu-movil__secundario"><li><a href="como-elegimos.html">Cómo elegimos</a></li><li><a href="quienes-somos.html">Quiénes somos</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li><li><a href="contacto.html">Contacto</a></li></ul>
+  </div>
+</aside>
+
+<!-- snippets/cart-drawer.liquid -->
+<aside class="panel panel--derecha" id="panel-carrito" aria-label="Carrito" aria-hidden="true">
+  <div class="panel__cabecera"><p class="panel__titulo">Tu carrito <span class="js-total-items"></span></p><button class="boton-icono" type="button" data-cerrar aria-label="Cerrar carrito"><svg><use href="#i-cerrar"/></svg></button></div>
+  <div class="panel__cuerpo">
+    <div class="carrito-vacio js-carrito-vacio"><p>Tu carrito está vacío.</p><a class="boton boton--secundario boton--chico" href="coleccion.html#todo" data-cerrar>Ver la tienda</a></div>
+    <ul class="js-lineas" role="list"></ul>
+    <div class="estimador js-carrito-envio" hidden><div class="campo"><label for="comuna-carrito">Despacho a</label><select class="select js-comuna" id="comuna-carrito"></select></div><p class="estimador__resultado js-estimacion" aria-live="polite"></p></div>
+    <div class="js-sugeridos sugeridos"></div>
+  </div>
+  <div class="panel__pie js-carrito-pie" hidden>
+    <div class="resumen"><div class="resumen__fila"><span>Productos</span><span class="precio js-subtotal"></span></div><div class="resumen__fila"><span>Despacho</span><span class="js-despacho-resumen"></span></div><div class="resumen__fila resumen__fila--total"><span>Total</span><span class="precio js-total"></span></div></div>
+    <a class="boton boton--principal boton--bloque" href="pago.html">Ir a pagar</a>
+    <p class="medios-pago">Transferencia, tarjeta, Apple Pay o Mercado Pago</p>
+  </div>
+</aside>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/productos.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+titulo: Pagar | Pipets
+descripcion: Pago simulado del prototipo.
+---
+  <!-- En Shopify esta página la entrega la plataforma; aquí se simula para probar el recorrido -->
+  <section class="pagina"><div class="contenedor">
+    <div id="pago-vacio" hidden><h1>Tu carrito está vacío</h1><p class="bajada" style="margin-block:var(--space-4)">Agrega un producto para probar el pago.</p><a class="boton boton--principal" href="coleccion.html#todo">Ver la tienda</a></div>
+    <div id="pago-lleno"><div class="pagina__cab"><h1>Pagar</h1><p class="aviso-demo">Es una simulación: no se cobra y tus datos no se guardan ni se envían.</p></div>
+      <div class="pago"><form id="pago" novalidate autocomplete="on">
+        <fieldset><legend>Tus datos</legend>
+          <div class="campo"><label for="p-correo">Correo</label><input class="input" id="p-correo" name="correo" type="email" autocomplete="email" aria-describedby="p-correo-e"><span class="error" id="p-correo-e"></span></div>
+          <div class="par"><div class="campo"><label for="p-nombre">Nombre y apellido</label><input class="input" id="p-nombre" name="nombre" autocomplete="name" aria-describedby="p-nombre-e"><span class="error" id="p-nombre-e"></span></div>
+          <div class="campo"><label for="p-tel">Celular</label><input class="input" id="p-tel" name="tel" type="tel" autocomplete="tel" aria-describedby="p-tel-e"><span class="error" id="p-tel-e"></span></div></div></fieldset>
+        <fieldset><legend>Entrega</legend>
+          <div class="campo"><label for="p-comuna">Comuna</label><select class="select js-comuna" id="p-comuna" name="comuna" aria-describedby="p-comuna-e"></select><span class="error" id="p-comuna-e"></span></div>
+          <div class="campo"><label for="p-dir">Dirección</label><input class="input" id="p-dir" name="dir" autocomplete="street-address" placeholder="Calle, número y departamento" aria-describedby="p-dir-e"><span class="error" id="p-dir-e"></span></div>
+          <p class="estimador__resultado js-estimacion" aria-live="polite"></p></fieldset>
+        <fieldset><legend>Pago</legend><div class="medios">
+          <label><input type="radio" name="medio" value="Transferencia" checked><span><b>Transferencia</b>Desde tu banco, con confirmación inmediata</span></label>
+          <label><input type="radio" name="medio" value="Tarjeta"><span><b>Tarjeta</b>Crédito, débito o prepago</span></label>
+          <label><input type="radio" name="medio" value="Apple Pay"><span><b>Apple Pay</b>Desde tu iPhone o Mac</span></label>
+          <label><input type="radio" name="medio" value="Mercado Pago"><span><b>Mercado Pago</b>Con tu cuenta</span></label></div></fieldset>
+        <label class="acepta"><input type="checkbox" name="aviso"><span>Quiero que me avisen por WhatsApp antes de que se acabe el alimento.</span></label>
+        <button class="boton boton--principal boton--bloque" type="submit">Pagar (simulación)</button>
+      </form>
+      <aside class="pago__resumen" aria-label="Resumen del pedido"><h2>Tu pedido</h2><ul role="list" id="pago-lineas"></ul><div class="resumen"><div class="resumen__fila"><span>Productos</span><span class="precio js-subtotal"></span></div><div class="resumen__fila"><span>Despacho</span><span class="js-despacho-resumen"></span></div><div class="resumen__fila resumen__fila--total"><span>Total</span><span class="precio js-total"></span></div></div><p class="nota">IVA incluido.</p></aside></div></div>
+    <div id="listo" class="listo" hidden><img src="assets/logo/isotipo-circular-verde.svg" alt="" width="72" height="72"><h1 tabindex="-1">Gracias, <span id="ok-n"></span></h1><p class="bajada">Así se verá la confirmación. En la tienda real enviaremos el detalle a <strong id="ok-c"></strong>.</p><div class="pago__resumen"><h2>Resumen</h2><ul role="list" id="ok-l"></ul><p>Total: <strong id="ok-t"></strong><br>Pago: <span id="ok-m"></span><br>Entrega: <span class="pendiente">[PENDIENTE: fecha]</span></p><p id="ok-r" hidden>Te avisaremos antes de que se acabe el alimento.</p></div><a class="boton boton--secundario" href="index.html">Volver al inicio</a></div>
+  </div></section>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pipets | Bienestar animal con criterio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Tu animal es familia. Elegimos con criterio lo mejor para su día a día, para que cuidar sea fácil. Alimento, paseo y bienestar con despacho en Santiago.">
+<title>Pipets | Alimento y accesorios para mascotas</title>
+<meta name="claude:search" content="Prototipo de tienda online de mascotas en Chile: inicio, colecciones, ficha de producto, carrito y pago simulado, más una calculadora de cuánto dura el alimento. Se recorre como cliente antes de abrir la tienda. Verde salvia y marfil. También: maqueta de e-commerce, petshop.">
+<meta name="description" content="Tu animal es familia. Elegimos con criterio lo mejor para su día a día, para que cuidar sea fácil. Despacho en Santiago.">
 <meta name="theme-color" content="#F5F0E7">
 <link rel="icon" href="assets/logo/isotipo-circular-verde.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,9 +15,9 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/paginas.css">
 </head>
 <body>
-
 <!-- Íconos de línea suave (un solo set para todo el sitio) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -37,508 +37,111 @@
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
 
-<!-- Barra solo del prototipo: no va en la tienda real -->
-<div class="barra-prototipo">
-  <div class="contenedor">
-    <span><strong>Prototipo Pipets</strong> · Fase A · borrador para revisión</span>
-    <nav aria-label="Páginas del prototipo">
-      <a href="index.html" aria-current="page">Inicio</a>
-      <a href="sistema.html">Sistema de diseño</a>
-      <a href="#" data-pendiente="Colecciones, ficha de producto y checkout llegan en la Fase B.">Fase B · próximamente</a>
-    </nav>
-  </div>
-</div>
+<div class="barra-prototipo"><div class="contenedor"><span><strong>Prototipo Pipets</strong> · Fase B · no es la tienda real</span><nav aria-label="Páginas del prototipo"><a href="index.html">Inicio</a><a href="sistema.html">Sistema de diseño</a></nav></div></div>
+<div class="anuncio"><div class="contenedor">Despacho propio en Santiago y courier a todo Chile · <span class="pendiente">[PENDIENTE: plazo]</span></div></div>
 
-<!-- ===== sections/announcement-bar.liquid ===== -->
-<div class="anuncio">
-  <div class="contenedor">
-    Despacho propio en Santiago y courier a todo Chile · <span class="pendiente">[PENDIENTE: plazo y monto de despacho gratis]</span>
+<!-- sections/header.liquid -->
+<header class="header"><div class="contenedor header__fila">
+  <button class="boton-icono header__menu-boton" type="button" data-abrir="panel-menu" aria-controls="panel-menu" aria-expanded="false" aria-label="Abrir menú"><svg><use href="#i-menu"/></svg></button>
+  <a class="header__logo" href="index.html" aria-label="Pipets, ir al inicio"><img src="assets/logo/pipets-color.svg" alt="Pipets" width="550" height="258"></a>
+  <nav class="header__nav" aria-label="Principal"><ul role="list">
+    <li><a href="coleccion.html#perros" data-col="perros">Perros</a></li><li><a href="coleccion.html#gatos" data-col="gatos">Gatos</a></li><li><a href="coleccion.html#alimento" data-col="alimento">Alimento</a></li><li><a href="coleccion.html#todo" data-col="todo">Toda la tienda</a></li><li><a href="cuanto-dura.html">¿Cuánto dura?</a></li>
+  </ul></nav>
+  <div class="header__acciones">
+    <a class="boton-icono header__solo-escritorio" href="#" aria-label="Mi cuenta" data-pendiente="La cuenta de cliente la entrega Shopify."><svg><use href="#i-cuenta"/></svg></a>
+    <button class="boton-icono" type="button" data-abrir="panel-carrito" aria-controls="panel-carrito" aria-expanded="false" aria-label="Abrir carrito"><svg><use href="#i-bolsa"/></svg><span class="contador-carrito" data-cantidad="0" aria-hidden="true">0</span></button>
   </div>
-</div>
-
-<!-- ===== sections/header.liquid ===== -->
-<header class="header">
-  <div class="contenedor header__fila">
-    <button class="boton-icono header__menu-boton" type="button" data-abrir="panel-menu" aria-controls="panel-menu" aria-expanded="false" aria-label="Abrir menú">
-      <svg><use href="#i-menu"/></svg>
-    </button>
-    <a class="header__logo" href="index.html" aria-label="Pipets, ir al inicio">
-      <img src="assets/logo/pipets-color.svg" alt="Pipets" width="550" height="258">
-    </a>
-    <nav class="header__nav" aria-label="Principal">
-      <ul role="list">
-        <li><a href="#" data-pendiente="La colección Alimento se construye en la Fase B.">Alimento</a></li>
-        <li><a href="#" data-pendiente="La colección Paseo y movilidad se construye en la Fase B.">Paseo y movilidad</a></li>
-        <li><a href="#" data-pendiente="La colección Bienestar y cuidado se construye en la Fase B.">Bienestar y cuidado</a></li>
-        <li><a href="#" data-pendiente="Exóticos llega cuando tengamos proveedores.">Exóticos</a></li>
-        <li><a href="#guias">Guías</a></li>
-      </ul>
-    </nav>
-    <div class="header__acciones">
-      <button class="boton-icono" type="button" aria-label="Buscar" data-pendiente="La búsqueda se activa con el catálogo real (Fase B).">
-        <svg><use href="#i-buscar"/></svg>
-      </button>
-      <a class="boton-icono header__solo-escritorio" href="#" aria-label="Mi cuenta" data-pendiente="La cuenta de cliente la entrega Shopify (Fase D).">
-        <svg><use href="#i-cuenta"/></svg>
-      </a>
-      <button class="boton-icono" type="button" data-abrir="panel-carrito" aria-controls="panel-carrito" aria-expanded="false" aria-label="Abrir carrito">
-        <svg><use href="#i-bolsa"/></svg>
-        <span class="contador-carrito" data-cantidad="0" aria-hidden="true">0</span>
-      </button>
-    </div>
-  </div>
-</header>
+</div></header>
 
 <main id="contenido">
+  <!-- sections/hero.liquid -->
+  <section class="hero" aria-labelledby="hero-titulo"><div class="contenedor hero__grid">
+    <div class="hero__texto"><p class="etiqueta">Para perros y gatos</p><h1 class="hero__titulo" id="hero-titulo">Cuidar mejor también es querer más.</h1>
+      <p class="hero__bajada">Tu animal es familia. Elegimos con criterio lo mejor para su día a día, para que cuidar sea fácil.</p>
+      <div class="hero__acciones"><a class="boton boton--principal" href="coleccion.html#todo">Ver la tienda</a><a class="enlace-flecha" href="cuanto-dura.html">Calcula cuánto le dura <svg aria-hidden="true"><use href="#i-flecha"/></svg></a></div></div>
+    <div class="hero__visual"><div class="foto foto--retrato" role="img" aria-label="Espacio para la foto del perro de Pipets"><span class="foto__nota">[PENDIENTE: foto propia · el perro de Pipets en casa, con luz natural]</span></div>
+      <p class="hero__dato"><strong>Despacho propio en Santiago</strong><span>Llega en <span class="pendiente">[PENDIENTE: plazo]</span></span></p></div>
+  </div></section>
 
-  <!-- ===== sections/hero.liquid ===== -->
-  <section class="hero" aria-labelledby="hero-titulo">
-    <div class="contenedor hero__grid">
-      <div class="hero__texto">
-        <p class="etiqueta">Alimento, paseo y bienestar</p>
-        <h1 class="hero__titulo" id="hero-titulo">Cuidar mejor también es querer más.</h1>
-        <p class="hero__bajada">Tu animal es familia. Elegimos con criterio lo mejor para su día a día, para que cuidar sea fácil.</p>
-        <div class="hero__acciones">
-          <a class="boton boton--principal" href="#alimento">Ver alimento para perros</a>
-          <a class="enlace-flecha" href="#como-elegimos">Cómo elegimos <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
-        </div>
-      </div>
-      <div class="hero__visual">
-        <div class="foto foto--retrato" role="img" aria-label="Espacio para foto propia">
-          <span class="foto__nota">[PENDIENTE: foto propia · perro descansando en un departamento con luz natural, tonos cálidos]</span>
-        </div>
-        <p class="hero__dato">
-          <strong>Despacho propio en Santiago</strong>
-          <span>Llega en <span class="pendiente">[PENDIENTE: plazo]</span></span>
-        </p>
-      </div>
-    </div>
-  </section>
+  <!-- sections/especies.liquid -->
+  <section class="seccion seccion--alterna" aria-labelledby="t-esp"><div class="contenedor">
+    <div class="seccion__cabecera"><h2 id="t-esp">¿Para quién compras hoy?</h2></div>
+    <div class="colecciones">
+      <a class="coleccion" href="coleccion.html#perros"><div class="foto foto--ancha" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · perro]</span></div><div class="coleccion__texto"><div><p class="coleccion__titulo">Perros</p><p class="coleccion__bajada">Alimento, premios, paseo y juego</p></div><span class="coleccion__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span></div></a>
+      <a class="coleccion" href="coleccion.html#gatos"><div class="foto foto--ancha" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · gato]</span></div><div class="coleccion__texto"><div><p class="coleccion__titulo">Gatos</p><p class="coleccion__bajada">Alimento, snacks, arena y juego</p></div><span class="coleccion__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span></div></a>
+    </div><p class="nota" style="margin-top:var(--space-5)">Muy pronto: hámsters, tortugas, peces y más.</p>
+  </div></section>
 
-  <!-- ===== sections/confianza.liquid ===== -->
-  <section class="confianza" aria-label="Por qué comprar en Pipets">
-    <div class="contenedor confianza__grid">
-      <ul class="confianza__lista" role="list">
-        <li class="confianza__item">
-          <span class="confianza__icono" aria-hidden="true"><svg><use href="#i-camion"/></svg></span>
-          <h3>Despacho propio en la RM</h3>
-          <p>Con nuestra camioneta en Santiago y courier al resto de Chile.</p>
-        </li>
-        <li class="confianza__item">
-          <span class="confianza__icono" aria-hidden="true"><svg><use href="#i-pago"/></svg></span>
-          <h3>Paga como prefieras</h3>
-          <p>Transferencia, tarjeta o Apple Pay, en pocos pasos.</p>
-        </li>
-        <li class="confianza__item">
-          <span class="confianza__icono" aria-hidden="true"><svg><use href="#i-chat"/></svg></span>
-          <h3>Te ayudamos a elegir</h3>
-          <p>Escríbenos antes de comprar y te recomendamos sin presión.</p>
-        </li>
-        <li class="confianza__item">
-          <span class="confianza__icono" aria-hidden="true"><svg><use href="#i-etiqueta"/></svg></span>
-          <h3>Precios claros</h3>
-          <p>En pesos, con IVA incluido y despacho visible antes de pagar.</p>
-        </li>
-      </ul>
-      <form class="estimador" data-simulado="Listo. Guardamos tu comuna para calcular el despacho.">
-        <p class="estimador__titulo">¿Llega a tu comuna?</p>
-        <div class="campo">
-          <label for="comuna-inicio">Comuna de entrega</label>
-          <select class="select js-comuna" id="comuna-inicio" name="comuna"></select>
-        </div>
-        <p class="estimador__resultado js-estimacion" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
+  <!-- sections/productos-destacados.liquid -->
+  <section class="seccion" aria-labelledby="t-prod"><div class="contenedor">
+    <div class="seccion__cabecera seccion__cabecera--fila"><h2 id="t-prod">Para empezar</h2><a class="enlace-flecha" href="coleccion.html#todo">Ver todo <svg aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
+    <ul class="grilla-productos" role="list" data-lista="destacados" data-max="4"></ul>
+  </div></section>
 
-  <!-- ===== sections/colecciones-destacadas.liquid ===== -->
-  <section class="seccion seccion--alterna" id="colecciones" aria-labelledby="colecciones-titulo">
-    <div class="contenedor">
-      <div class="seccion__cabecera">
-        <p class="etiqueta">Colecciones</p>
-        <h2 id="colecciones-titulo">Todo lo que necesita, elegido con calma</h2>
-      </div>
-      <div class="colecciones">
-        <a class="coleccion" href="#alimento">
-          <div class="foto foto--ancha" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · alimento servido en contexto real]</span></div>
-          <div class="coleccion__texto">
-            <div><p class="coleccion__titulo">Alimento para perros</p><p class="coleccion__bajada">Premium e intermedio, por etapa y tamaño</p></div>
-            <span class="coleccion__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
-          </div>
-        </a>
-        <a class="coleccion coleccion--pronto" href="#" data-pendiente="Alimento para gatos llega después del lanzamiento de perros.">
-          <span class="insignia insignia--arena">Próximamente</span>
-          <div class="foto foto--ancha" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · gato en casa]</span></div>
-          <div class="coleccion__texto">
-            <div><p class="coleccion__titulo">Alimento para gatos</p><p class="coleccion__bajada">Seco, sachets y snacks</p></div>
-            <span class="coleccion__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
-          </div>
-        </a>
-        <a class="coleccion" href="#" data-pendiente="La colección Paseo y movilidad se construye en la Fase B.">
-          <div class="foto foto--cuadrada" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · paseo con arnés]</span></div>
-          <div class="coleccion__texto">
-            <div><p class="coleccion__titulo">Paseo y movilidad</p><p class="coleccion__bajada">Arneses, correas y coches</p></div>
-            <span class="coleccion__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
-          </div>
-        </a>
-        <a class="coleccion" href="#" data-pendiente="La colección Bienestar y cuidado se construye en la Fase B.">
-          <div class="foto foto--cuadrada" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · rutina de cuidado]</span></div>
-          <div class="coleccion__texto">
-            <div><p class="coleccion__titulo">Bienestar y cuidado</p><p class="coleccion__bajada">Descanso, higiene y rutina diaria</p></div>
-            <span class="coleccion__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
-          </div>
-        </a>
-        <a class="coleccion coleccion--pronto" href="#" data-pendiente="Exóticos llega cuando tengamos proveedores.">
-          <span class="insignia insignia--arena">Próximamente</span>
-          <div class="foto foto--cuadrada" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · hámster, tortuga o reptil]</span></div>
-          <div class="coleccion__texto">
-            <div><p class="coleccion__titulo">Exóticos</p><p class="coleccion__bajada">Hámsters, reptiles, tortugas y más</p></div>
-            <span class="coleccion__flecha" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
+  <!-- sections/cuanto-dura.liquid · diferenciación -->
+  <section class="seccion seccion--salvia" aria-labelledby="t-dura"><div class="contenedor dura-banda">
+    <div class="dura-banda__texto"><h2 id="t-dura">Te avisamos antes de que se acabe</h2><p class="bajada">Calculamos cuántos días le dura el saco a tu animal y te escribimos una semana antes. Tú solo respondes que sí.</p><a class="boton boton--claro" href="cuanto-dura.html">Cómo funciona el aviso</a></div>
+    <form class="dura" data-calculo><div class="dura__campos"><label>Kilos del saco<input class="input" id="h-kg" name="kg" type="number" min="0" step="any" inputmode="decimal" value="18"></label><label>Gramos al día<input class="input" id="h-gr" name="gr" type="number" min="1" inputmode="numeric" value="300"></label></div><p class="dura__res js-dura" role="status"></p><p class="nota">Los gramos al día están en la tabla del envase, según su peso.</p></form>
+  </div></section>
 
-  <!-- ===== sections/alimento-por-etapa.liquid ===== -->
-  <section class="seccion" id="alimento" aria-labelledby="etapas-titulo">
-    <div class="contenedor etapas">
-      <div class="etapas__selector">
-        <p class="etiqueta">Alimento para perros</p>
-        <h2 id="etapas-titulo">Empieza por su etapa de vida</h2>
-        <p class="bajada">Cada etapa necesita algo distinto. Elige la de tu perro y te mostramos qué mirar antes de comprar.</p>
-        <div class="chips" role="group" aria-label="Etapa de vida">
-          <button class="chip" type="button" data-etapa="cachorro" aria-pressed="true">Cachorro</button>
-          <button class="chip" type="button" data-etapa="adulto" aria-pressed="false">Adulto</button>
-          <button class="chip" type="button" data-etapa="senior" aria-pressed="false">Senior</button>
-        </div>
-        <p class="etapas__nota">Gatos: próximamente.</p>
-      </div>
+  <!-- sections/confianza.liquid -->
+  <section class="seccion" aria-label="Por qué comprar en Pipets"><div class="contenedor confianza__grid">
+    <ul class="confianza__lista" role="list">
+      <li class="confianza__item"><span class="confianza__icono" aria-hidden="true"><svg><use href="#i-camion"/></svg></span><h3>Despacho propio en la RM</h3><p>Con día confirmado antes de pagar. Courier al resto de Chile.</p></li>
+      <li class="confianza__item"><span class="confianza__icono" aria-hidden="true"><svg><use href="#i-pago"/></svg></span><h3>Paga como prefieras</h3><p>Transferencia, tarjeta, Apple Pay o Mercado Pago.</p></li>
+      <li class="confianza__item"><span class="confianza__icono" aria-hidden="true"><svg><use href="#i-chat"/></svg></span><h3>Te ayudamos a elegir</h3><p>Escríbenos antes de comprar y te recomendamos sin presión.</p></li>
+      <li class="confianza__item"><span class="confianza__icono" aria-hidden="true"><svg><use href="#i-etiqueta"/></svg></span><h3>Precios claros</h3><p>Con IVA y con el costo por unidad o por kilo a la vista.</p></li>
+    </ul>
+    <div class="estimador"><p class="estimador__titulo">¿Llega a tu comuna?</p><div class="campo"><label for="comuna-inicio">Comuna de entrega</label><select class="select js-comuna" id="comuna-inicio"></select></div><p class="estimador__resultado js-estimacion" aria-live="polite"></p></div>
+  </div></section>
 
-      <div>
-        <article class="etapas__panel" data-panel-etapa="cachorro">
-          <div class="foto foto--cuadrada" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · cachorro]</span></div>
-          <div style="display:grid;gap:var(--space-4)">
-            <h3>Cachorro</h3>
-            <p>Los primeros meses marcan su desarrollo. Al revisar un alimento, fíjate en:</p>
-            <ul class="etapas__claves">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Que la etiqueta diga que es para cachorros.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>El tamaño de raza para el que está pensado.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>La guía de porciones del fabricante según edad y peso.</span></li>
-            </ul>
-          </div>
-          <div style="display:grid;gap:var(--space-3);justify-items:start">
-            <a class="enlace-flecha" href="#" data-pendiente="La colección filtrada por etapa se construye en la Fase B.">Ver alimento para cachorros <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
-            <p class="etapas__nota">Las porciones las indica cada fabricante. Si tienes dudas sobre su salud o dieta, consulta a tu veterinario.</p>
-          </div>
-        </article>
-        <article class="etapas__panel" data-panel-etapa="adulto" hidden>
-          <div class="foto foto--cuadrada" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · perro adulto]</span></div>
-          <div style="display:grid;gap:var(--space-4)">
-            <h3>Adulto</h3>
-            <p>La clave es la constancia y la porción justa para su rutina. Fíjate en:</p>
-            <ul class="etapas__claves">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Que esté indicado para perros adultos.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Su tamaño y su nivel de actividad diaria.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>El formato que te dure entre compras.</span></li>
-            </ul>
-          </div>
-          <div style="display:grid;gap:var(--space-3);justify-items:start">
-            <a class="enlace-flecha" href="#" data-pendiente="La colección filtrada por etapa se construye en la Fase B.">Ver alimento para adultos <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
-            <p class="etapas__nota">Las porciones las indica cada fabricante. Si tienes dudas sobre su salud o dieta, consulta a tu veterinario.</p>
-          </div>
-        </article>
-        <article class="etapas__panel" data-panel-etapa="senior" hidden>
-          <div class="foto foto--cuadrada" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · perro senior]</span></div>
-          <div style="display:grid;gap:var(--space-4)">
-            <h3>Senior</h3>
-            <p>Con los años cambian su ritmo y sus necesidades. Fíjate en:</p>
-            <ul class="etapas__claves">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Que esté indicado para perros senior.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>El tamaño y la textura de la croqueta.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Si tiene alguna condición, lo que indique su veterinario va primero.</span></li>
-            </ul>
-          </div>
-          <div style="display:grid;gap:var(--space-3);justify-items:start">
-            <a class="enlace-flecha" href="#" data-pendiente="La colección filtrada por etapa se construye en la Fase B.">Ver alimento senior <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
-            <p class="etapas__nota">Las porciones las indica cada fabricante. Si tienes dudas sobre su salud o dieta, consulta a tu veterinario.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== sections/productos-destacados.liquid ===== -->
-  <section class="seccion seccion--alterna" aria-labelledby="productos-titulo">
-    <div class="contenedor">
-      <div class="seccion__cabecera seccion__cabecera--fila">
-        <div style="display:grid;gap:var(--space-3)">
-          <p class="etiqueta">Catálogo inicial</p>
-          <h2 id="productos-titulo">Para empezar</h2>
-          <p class="bajada">Aquí se mostrarán los productos del lanzamiento. Las tarjetas son de ejemplo: muestran el formato, no productos reales.</p>
-        </div>
-        <a class="enlace-flecha" href="#" data-pendiente="La página de colección se construye en la Fase B.">Ver todo <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
-      </div>
-      <ul class="grilla-productos" role="list">
-        <li class="producto">
-          <div class="foto foto--cuadrada" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia]</span></div>
-          <div class="producto__info">
-            <p class="producto__marca"><span class="pendiente">[PENDIENTE: marca]</span></p>
-            <h3 class="producto__nombre"><a href="#" data-pendiente="La ficha de producto se construye en la Fase B.">Alimento seco perro adulto</a></h3>
-            <p class="producto__formato">Formato <span class="pendiente">[PENDIENTE: kg]</span></p>
-            <p class="producto__precio precio"><span class="pendiente">[PENDIENTE: precio]</span></p>
-          </div>
-          <button class="boton boton--secundario boton--chico boton--bloque" type="button" data-agregar='{"id":"ej-1","nombre":"Alimento seco perro adulto","formato":"Producto de ejemplo","precio":null}'>Agregar</button>
-        </li>
-        <li class="producto">
-          <div class="foto foto--cuadrada" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia]</span></div>
-          <div class="producto__info">
-            <p class="producto__marca"><span class="pendiente">[PENDIENTE: marca]</span></p>
-            <h3 class="producto__nombre"><a href="#" data-pendiente="La ficha de producto se construye en la Fase B.">Alimento seco cachorro</a></h3>
-            <p class="producto__formato">Formato <span class="pendiente">[PENDIENTE: kg]</span></p>
-            <p class="producto__precio precio"><span class="pendiente">[PENDIENTE: precio]</span></p>
-          </div>
-          <button class="boton boton--secundario boton--chico boton--bloque" type="button" data-agregar='{"id":"ej-2","nombre":"Alimento seco cachorro","formato":"Producto de ejemplo","precio":null}'>Agregar</button>
-        </li>
-        <li class="producto">
-          <div class="foto foto--cuadrada" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia]</span></div>
-          <div class="producto__info">
-            <p class="producto__marca"><span class="pendiente">[PENDIENTE: marca]</span></p>
-            <h3 class="producto__nombre"><a href="#" data-pendiente="La ficha de producto se construye en la Fase B.">Snack para perro</a></h3>
-            <p class="producto__formato">Formato <span class="pendiente">[PENDIENTE: g]</span></p>
-            <p class="producto__precio precio"><span class="pendiente">[PENDIENTE: precio]</span></p>
-          </div>
-          <button class="boton boton--secundario boton--chico boton--bloque" type="button" data-agregar='{"id":"ej-3","nombre":"Snack para perro","formato":"Producto de ejemplo","precio":null}'>Agregar</button>
-        </li>
-        <li class="producto">
-          <div class="foto foto--cuadrada" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia]</span></div>
-          <div class="producto__info">
-            <p class="producto__marca"><span class="pendiente">[PENDIENTE: marca]</span></p>
-            <h3 class="producto__nombre"><a href="#" data-pendiente="La ficha de producto se construye en la Fase B.">Arnés de paseo</a></h3>
-            <p class="producto__formato">Tallas <span class="pendiente">[PENDIENTE: medidas]</span></p>
-            <p class="producto__precio precio"><span class="pendiente">[PENDIENTE: precio]</span></p>
-          </div>
-          <button class="boton boton--secundario boton--chico boton--bloque" type="button" data-agregar='{"id":"ej-4","nombre":"Arnés de paseo","formato":"Producto de ejemplo","precio":null}'>Agregar</button>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===== sections/como-elegimos.liquid ===== -->
-  <section class="seccion seccion--salvia" id="como-elegimos" aria-labelledby="criterio-titulo">
-    <div class="contenedor">
-      <div class="seccion__cabecera">
-        <p class="etiqueta">Cómo elegimos</p>
-        <h2 id="criterio-titulo">Antes de llegar a tu casa, pasa por tres filtros</h2>
-        <p class="bajada">No vendemos todo. Vendemos lo que podemos explicar y recomendar.</p>
-      </div>
-      <div class="criterios">
-        <article class="criterio">
-          <p class="criterio__marca" aria-hidden="true"></p>
-          <h3>Primero, la ficha técnica</h3>
-          <p>Revisamos ingredientes, materiales, medidas y origen según lo que declara el fabricante. Si la información no es clara, el producto no entra.</p>
-        </article>
-        <article class="criterio">
-          <p class="criterio__marca" aria-hidden="true"></p>
-          <h3>Luego, la vida real</h3>
-          <p>Cada producto tiene que responder para qué animal es, qué resuelve, cómo se usa, cómo se limpia y cuáles son sus límites.</p>
-        </article>
-        <article class="criterio">
-          <p class="criterio__marca" aria-hidden="true"></p>
-          <h3>Al final, un catálogo corto</h3>
-          <p>Preferimos pocas opciones bien elegidas a muchas que solo compiten por precio. Así es más fácil decidir.</p>
-        </article>
-      </div>
-      <div class="como-elegimos__pie">
-        <a class="boton boton--claro" href="#" data-pendiente="La página Cómo elegimos se construye en la Fase B.">Conoce nuestro criterio</a>
-        <span class="pendiente">[PENDIENTE: validar estos 3 criterios con Joaquín]</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== sections/guias-destacadas.liquid ===== -->
-  <section class="seccion" id="guias" aria-labelledby="guias-titulo">
-    <div class="contenedor">
-      <div class="seccion__cabecera seccion__cabecera--fila">
-        <div style="display:grid;gap:var(--space-3)">
-          <p class="etiqueta">Guías</p>
-          <h2 id="guias-titulo">Para decidir con más información</h2>
-        </div>
-        <a class="enlace-flecha" href="#" data-pendiente="La sección Guías se construye en la Fase B.">Todas las guías <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
-      </div>
-      <div class="guias">
-        <a class="guia" href="#" data-pendiente="Guía en preparación. Solo publicaremos información verificada.">
-          <div class="foto foto--ancha" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · lectura de etiqueta]</span></div>
-          <div class="guia__meta"><span class="insignia">Alimento</span><span class="insignia insignia--arena">Próximamente</span></div>
-          <h3>Cómo leer la etiqueta de un alimento para perros</h3>
-          <p>Qué significa cada parte del envase y qué preguntas hacerte antes de cambiar de marca.</p>
-        </a>
-        <a class="guia" href="#" data-pendiente="Guía en preparación. Solo publicaremos información verificada.">
-          <div class="foto foto--ancha" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · ajuste de arnés]</span></div>
-          <div class="guia__meta"><span class="insignia">Paseo</span><span class="insignia insignia--arena">Próximamente</span></div>
-          <h3>Cómo elegir un arnés para paseo seguro</h3>
-          <p>Tipos de arnés, cómo medir a tu perro y cómo saber si queda bien ajustado.</p>
-        </a>
-        <a class="guia" href="#" data-pendiente="Guía en preparación. Solo publicaremos información verificada.">
-          <div class="foto foto--ancha" aria-hidden="true"><span class="foto__nota">[PENDIENTE: foto propia · perro en departamento]</span></div>
-          <div class="guia__meta"><span class="insignia">Convivencia</span><span class="insignia insignia--arena">Próximamente</span></div>
-          <h3>Adaptar a tu perro a la vida en departamento</h3>
-          <p>Rutinas, espacios y pequeños cambios que hacen la convivencia más tranquila.</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== sections/resenas.liquid · OCULTA hasta tener reseñas reales ===== -->
-  <section class="seccion" aria-label="Reseñas de clientes" hidden></section>
-
-  <!-- ===== sections/recompra.liquid · OCULTA hasta que exista la suscripción de alimento ===== -->
-  <section class="seccion" aria-label="Recompra de alimento" hidden></section>
-
-  <!-- ===== sections/asesoria.liquid ===== -->
-  <section class="seccion" style="padding-top:0" aria-labelledby="asesoria-titulo">
-    <div class="contenedor">
-      <div class="asesoria">
-        <img class="asesoria__isotipo" src="assets/logo/isotipo-circular-verde.svg" alt="" width="64" height="64">
-        <div style="display:grid;gap:var(--space-2)">
-          <h2 id="asesoria-titulo">¿No sabes cuál elegir?</h2>
-          <p>Cuéntanos de tu animal: especie, edad, tamaño y rutina. Te recomendamos con criterio y sin presión.</p>
-        </div>
-        <div class="asesoria__acciones">
-          <a class="boton boton--principal" href="#" data-pendiente="WhatsApp: falta el número comercial.">
-            <svg aria-hidden="true"><use href="#i-chat"/></svg> Escríbenos
-          </a>
-          <span class="asesoria__dato">WhatsApp <span class="pendiente">[PENDIENTE: número]</span></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  <!-- sections/como-elegimos.liquid -->
+  <section class="seccion seccion--alterna" aria-labelledby="t-como"><div class="contenedor criterio-corto">
+    <div><h2 id="t-como">No vendemos todo</h2><p class="bajada">Vendemos lo que podemos explicar y recomendar. Cada producto pasa por la ficha técnica, por la vida real y por un catálogo que se mantiene corto.</p></div><a class="boton boton--secundario" href="como-elegimos.html">Cómo elegimos</a>
+  </div></section>
 </main>
 
-<!-- ===== sections/footer.liquid ===== -->
-<footer class="footer">
-  <div class="contenedor">
-    <div class="footer__grid">
-      <div class="footer__marca">
-        <img src="assets/logo/pipets-sobre-verde.svg" alt="Pipets" width="550" height="258">
-        <p class="footer__frase">Cuidar mejor también es querer más.</p>
-      </div>
-      <div class="footer__columnas">
-        <div class="footer__columna">
-          <h2>Tienda</h2>
-          <ul role="list">
-            <li><a href="#alimento">Alimento para perros</a></li>
-            <li><a href="#" data-pendiente="Alimento para gatos: próximamente.">Alimento para gatos</a></li>
-            <li><a href="#" data-pendiente="Se construye en la Fase B.">Paseo y movilidad</a></li>
-            <li><a href="#" data-pendiente="Se construye en la Fase B.">Bienestar y cuidado</a></li>
-            <li><a href="#" data-pendiente="Exóticos: próximamente.">Exóticos</a></li>
-          </ul>
-        </div>
-        <div class="footer__columna">
-          <h2>Pipets</h2>
-          <ul role="list">
-            <li><a href="#" data-pendiente="Se construye en la Fase B.">Quiénes somos</a></li>
-            <li><a href="#como-elegimos">Cómo elegimos</a></li>
-            <li><a href="#guias">Guías</a></li>
-            <li><a href="#" data-pendiente="Se construye en la Fase B.">Preguntas frecuentes</a></li>
-            <li><a href="#" data-pendiente="Se construye en la Fase B.">Contacto</a></li>
-          </ul>
-        </div>
-        <div class="footer__columna">
-          <h2>Ayuda</h2>
-          <ul role="list">
-            <li><a href="#" data-pendiente="Borrador de políticas en la Fase C.">Envíos y plazos</a></li>
-            <li><a href="#" data-pendiente="Borrador de políticas en la Fase C.">Cambios y devoluciones</a></li>
-            <li><a href="#" data-pendiente="Borrador de políticas en la Fase C.">Garantías</a></li>
-            <li><a href="#" data-pendiente="Borrador de políticas en la Fase C.">Privacidad</a></li>
-            <li><a href="#" data-pendiente="Borrador de políticas en la Fase C.">Términos y condiciones</a></li>
-          </ul>
-        </div>
-        <div class="footer__columna">
-          <h2>Contacto</h2>
-          <ul role="list">
-            <li>WhatsApp <span class="pendiente">[PENDIENTE]</span></li>
-            <li>Correo <span class="pendiente">[PENDIENTE]</span></li>
-            <li>Instagram @pipets.cl</li>
-            <li>Facebook Pipets</li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer__boletin">
-        <h2 class="footer__frase" style="font-size:var(--text-lg)">Guías y avisos, sin spam</h2>
-        <p>Te escribimos cuando publiquemos una guía nueva o cuando sea momento de reponer el alimento.</p>
-        <form data-simulado="Prototipo: aquí se conectará el correo de la tienda (Shopify Email u otro).">
-          <label class="visualmente-oculto" for="boletin-correo">Tu correo</label>
-          <input class="input" id="boletin-correo" type="email" name="correo" placeholder="tu@correo.cl" autocomplete="email" required>
-          <button class="boton boton--claro boton--chico" type="submit">Suscribirme</button>
-        </form>
-      </div>
-    </div>
-    <div class="footer__legal">
-      <span>© 2026 JQP SpA · Pipets</span>
-      <span>Precios en CLP con IVA incluido · Transferencia, tarjeta, Apple Pay y Mercado Pago</span>
+<!-- sections/footer.liquid -->
+<footer class="footer"><div class="contenedor">
+  <div class="footer__grid">
+    <div class="footer__marca"><img src="assets/logo/pipets-sobre-verde.svg" alt="Pipets" width="550" height="258"><p class="footer__frase">Cuidar mejor también es querer más.</p></div>
+    <div class="footer__columnas">
+      <div class="footer__columna"><h2>Tienda</h2><ul role="list"><li><a href="coleccion.html#perros">Perros</a></li><li><a href="coleccion.html#gatos">Gatos</a></li><li><a href="coleccion.html#alimento">Alimento</a></li><li><a href="coleccion.html#snack">Snacks</a></li><li><a href="coleccion.html#arena">Arena</a></li><li><a href="coleccion.html#paseo">Paseo y descanso</a></li></ul></div>
+      <div class="footer__columna"><h2>Pipets</h2><ul role="list"><li><a href="quienes-somos.html">Quiénes somos</a></li><li><a href="como-elegimos.html">Cómo elegimos</a></li><li><a href="cuanto-dura.html">¿Cuánto dura el saco?</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div class="footer__columna"><h2>Ayuda</h2><ul role="list"><li><a href="#" data-pendiente="Las políticas se redactan en la Fase C.">Envíos y plazos</a></li><li><a href="#" data-pendiente="Las políticas se redactan en la Fase C.">Cambios y devoluciones</a></li><li><a href="#" data-pendiente="Las políticas se redactan en la Fase C.">Privacidad</a></li><li><a href="#" data-pendiente="Las políticas se redactan en la Fase C.">Términos y condiciones</a></li><li>Instagram @pipets.cl</li></ul></div>
     </div>
   </div>
-</footer>
+  <div class="footer__legal"><span>© 2026 JQP SpA · Pipets</span><span>Precios en pesos chilenos con IVA incluido</span></div>
+</div></footer>
 
-<!-- ===== Menú móvil · snippets/menu-drawer.liquid ===== -->
+<!-- snippets/menu-drawer.liquid -->
 <div class="capa" aria-hidden="true"></div>
 <aside class="panel panel--izquierda menu-movil" id="panel-menu" aria-label="Menú" aria-hidden="true">
-  <div class="panel__cabecera">
-    <img src="assets/logo/pipets-color.svg" alt="Pipets" width="110" height="52" style="width:110px">
-    <button class="boton-icono" type="button" data-cerrar aria-label="Cerrar menú"><svg><use href="#i-cerrar"/></svg></button>
-  </div>
+  <div class="panel__cabecera"><img src="assets/logo/pipets-color.svg" alt="Pipets" width="550" height="258" style="width:110px"><button class="boton-icono" type="button" data-cerrar aria-label="Cerrar menú"><svg><use href="#i-cerrar"/></svg></button></div>
   <div class="panel__cuerpo">
-    <ul role="list">
-      <li><a href="#alimento" data-cerrar>Alimento <svg width="18" height="18" aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-      <li><a href="#" data-pendiente="Se construye en la Fase B.">Paseo y movilidad <svg width="18" height="18" aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-      <li><a href="#" data-pendiente="Se construye en la Fase B.">Bienestar y cuidado <svg width="18" height="18" aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-      <li><a href="#" data-pendiente="Exóticos: próximamente.">Exóticos <span class="insignia insignia--arena">Pronto</span></a></li>
-      <li><a href="#guias" data-cerrar>Guías <svg width="18" height="18" aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-    </ul>
-    <ul role="list" class="menu-movil__secundario">
-      <li><a href="#como-elegimos" data-cerrar>Cómo elegimos</a></li>
-      <li><a href="#" data-pendiente="Se construye en la Fase B.">Preguntas frecuentes</a></li>
-      <li><a href="#" data-pendiente="La cuenta de cliente la entrega Shopify (Fase D).">Mi cuenta</a></li>
-    </ul>
+    <ul role="list"><li><a href="coleccion.html#perros" data-cerrar>Perros</a></li><li><a href="coleccion.html#gatos" data-cerrar>Gatos</a></li><li><a href="coleccion.html#alimento" data-cerrar>Alimento</a></li><li><a href="coleccion.html#todo" data-cerrar>Toda la tienda</a></li><li><a href="cuanto-dura.html">¿Cuánto dura el saco?</a></li></ul>
+    <ul role="list" class="menu-movil__secundario"><li><a href="como-elegimos.html">Cómo elegimos</a></li><li><a href="quienes-somos.html">Quiénes somos</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li><li><a href="contacto.html">Contacto</a></li></ul>
   </div>
 </aside>
 
-<!-- ===== Carrito lateral · snippets/cart-drawer.liquid ===== -->
+<!-- snippets/cart-drawer.liquid -->
 <aside class="panel panel--derecha" id="panel-carrito" aria-label="Carrito" aria-hidden="true">
-  <div class="panel__cabecera">
-    <p class="panel__titulo">Tu carrito <span class="js-total-items"></span></p>
-    <button class="boton-icono" type="button" data-cerrar aria-label="Cerrar carrito"><svg><use href="#i-cerrar"/></svg></button>
-  </div>
+  <div class="panel__cabecera"><p class="panel__titulo">Tu carrito <span class="js-total-items"></span></p><button class="boton-icono" type="button" data-cerrar aria-label="Cerrar carrito"><svg><use href="#i-cerrar"/></svg></button></div>
   <div class="panel__cuerpo">
-    <div class="carrito-vacio js-carrito-vacio">
-      <p>Tu carrito está vacío.</p>
-      <a class="boton boton--secundario boton--chico" href="#alimento" data-cerrar>Ver alimento</a>
-    </div>
-    <ul class="js-lineas" role="list" style="display:grid;gap:var(--space-4)"></ul>
-    <div class="estimador">
-      <div class="campo">
-        <label for="comuna-carrito">Despacho a</label>
-        <select class="select js-comuna" id="comuna-carrito" name="comuna-carrito"></select>
-      </div>
-      <p class="estimador__resultado js-estimacion" aria-live="polite"></p>
-    </div>
+    <div class="carrito-vacio js-carrito-vacio"><p>Tu carrito está vacío.</p><a class="boton boton--secundario boton--chico" href="coleccion.html#todo" data-cerrar>Ver la tienda</a></div>
+    <ul class="js-lineas" role="list"></ul>
+    <div class="estimador js-carrito-envio" hidden><div class="campo"><label for="comuna-carrito">Despacho a</label><select class="select js-comuna" id="comuna-carrito"></select></div><p class="estimador__resultado js-estimacion" aria-live="polite"></p></div>
+    <div class="js-sugeridos sugeridos"></div>
   </div>
   <div class="panel__pie js-carrito-pie" hidden>
-    <div class="resumen">
-      <div class="resumen__fila"><span>Subtotal</span><span class="precio js-subtotal"></span></div>
-      <div class="resumen__fila"><span>Despacho</span><span class="precio js-despacho-resumen"></span></div>
-      <div class="resumen__fila resumen__fila--total"><span>Total (IVA incluido)</span><span class="precio"><span class="pendiente">[PENDIENTE: precio]</span></span></div>
-    </div>
-    <a class="boton boton--principal boton--bloque" href="#" data-pendiente="El checkout simulado llega en la Fase B.">Ir a pagar</a>
-    <p class="medios-pago">Transferencia, tarjeta o Apple Pay · Mercado Pago como respaldo</p>
+    <div class="resumen"><div class="resumen__fila"><span>Productos</span><span class="precio js-subtotal"></span></div><div class="resumen__fila"><span>Despacho</span><span class="js-despacho-resumen"></span></div><div class="resumen__fila resumen__fila--total"><span>Total</span><span class="precio js-total"></span></div></div>
+    <a class="boton boton--principal boton--bloque" href="pago.html">Ir a pagar</a>
+    <p class="medios-pago">Transferencia, tarjeta, Apple Pay o Mercado Pago</p>
   </div>
 </aside>
-
 <div class="toast" role="status" aria-live="polite"></div>
-
 <script src="assets/js/config.js"></script>
+<script src="assets/js/productos.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
