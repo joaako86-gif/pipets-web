@@ -45,6 +45,9 @@ font-family:'Quicksand',sans-serif;font-weight:700;font-size:84px}
 .cierre .cuerpo-l{align-items:flex-start}
 .cierre h2{color:var(--marfil);font-size:92px}
 .marca-grande{width:420px}
+.foto{color:var(--marfil-claro)}.foto .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(40,46,37,.5),rgba(40,46,37,0) 24%,rgba(40,46,37,0) 42%,rgba(40,46,37,.9) 88%)}
+.foto .cuerpo-l{justify-content:flex-end;padding-bottom:56px}.foto h1{font-size:92px;line-height:1.08;color:var(--marfil)}.foto .txt{color:var(--marfil-claro)}.foto .cab,.foto .pie{z-index:3}
+.historia,.historia body{height:1920px}.historia .l{height:1920px;padding:270px 96px 300px}
 """
 
 FLECHA = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -69,14 +72,17 @@ HUELLA_PIE = ('<svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="tr
 
 def lamina_html(l, i, total):
     tipo = l["tipo"]
-    fondo = "salvia" if tipo in ("portada", "cierre") else "marfil"
-    logo = (LOGO / ("pipets-sobre-verde.svg" if fondo == "salvia" else "pipets-color.svg")).as_uri()
+    fondo = "salvia" if tipo in ("portada", "cierre") else "" if tipo == "foto" else "marfil"
+    logo = (LOGO / ("pipets-marfil-transparente.svg" if fondo == "salvia" or tipo == "foto" else "pipets-color.svg")).as_uri()
     e = lambda k: escape(l.get(k, ""))
-    ultima = i == total
+    ultima = i == total or l.get("alto") == 1920
     pie_der = "" if ultima else f'<span class="desliza">Desliza {FLECHA}</span>'
     if tipo == "portada":
         deco = '<div class="circulo" style="width:760px;height:760px;right:-260px;bottom:-240px;background:var(--salvia-700)"></div>' + huella(340, 90, 120, -18, '#F5F0E7', 0.14)
         centro = f'<p class="etq">{e("etiqueta")}</p><h1>{e("titulo")}</h1>'
+    elif tipo == "foto":
+        deco = f'<img class="fondo" src="{(RAIZ / "marca/fotos" / l["foto"]).as_uri()}" style="object-position:{l.get("pos", "50% 50%")}">'
+        centro = (f'<p class="etq">{e("etiqueta")}</p>' if l.get("etiqueta") else "") + f'<h1>{e("titulo")}</h1>' + (f'<p class="txt">{e("cuerpo")}</p>' if l.get("cuerpo") else "")
     elif tipo == "texto":
         deco = '<div class="circulo" style="width:560px;height:560px;right:-220px;bottom:-200px;background:var(--salvia-100)"></div>' + huella(150, 85, 165, -18, '#65745A', 0.2)
         centro = f'<p class="etq">{e("etiqueta")}</p><h2>{e("titulo")}</h2><p class="txt">{e("cuerpo")}</p>'
@@ -86,11 +92,11 @@ def lamina_html(l, i, total):
     else:  # cierre
         deco = '<div class="circulo" style="width:640px;height:640px;right:-240px;bottom:-260px;background:var(--salvia-700)"></div>' + huella(220, 90, 120, 14, '#F5F0E7', 0.14)
         centro = f'<h2>{e("titulo")}</h2><p class="txt">{e("cuerpo")}</p>'
-    return f"""<!doctype html><html lang="es-CL"><head><meta charset="utf-8">
+    return f"""<!doctype html><html lang="es-CL" class="{'historia' if l.get("alto") == 1920 else ""}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Quicksand:wght@600;700&display=block">
 <style>{CSS}</style></head><body>
 <div class="l {fondo} {tipo}">{deco}
-<div class="cab"><img src="{logo}" alt="Pipets"><span class="cont">{i}/{total}</span></div>
+<div class="cab"><img src="{logo}" alt="Pipets"><span class="cont">{f"{i}/{total}" if total > 1 and l.get("alto") != 1920 else ""}</span></div>
 <div class="cuerpo-l">{centro}</div>
 <div class="pie"><span>@pipets.cl{HUELLA_PIE}</span>{pie_der}</div>
 </div></body></html>"""
@@ -109,15 +115,15 @@ def main():
         for i, l in enumerate(c["laminas"], 1):
             html = destino / f"{i:02d}.html"
             html.write_text(lamina_html(l, i, total), encoding="utf-8")
-            trabajos.append([html.as_uri(), str(destino / f"{i:02d}.png")])
+            trabajos.append([html.as_uri(), str(destino / f"{i:02d}.png"), l.get("alto", 1350)])
         (destino / "caption.txt").write_text(c["caption"], encoding="utf-8")
     js = """
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
 const p=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:1});
-for(const [u,o] of JSON.parse(process.argv[1])){await p.goto(u);await p.evaluate(()=>document.fonts.ready);
+for(const [u,o,h] of JSON.parse(process.argv[1])){await p.setViewportSize({width:1080,height:h});await p.goto(u);await p.evaluate(()=>document.fonts.ready);
 await p.waitForTimeout(150);await p.screenshot({path:o});}await b.close();})();"""
     subprocess.run(["node", "-e", js, json.dumps(trabajos)], check=True)
-    for _, o in trabajos:
+    for _, o, _h in trabajos:
         Path(o).with_suffix(".html").unlink()
     print(f"{len(trabajos)} láminas generadas en {carpeta}")
 

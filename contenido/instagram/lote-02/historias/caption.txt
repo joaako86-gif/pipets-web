@@ -1,0 +1,4 @@
+Historia 1: agrega la encuesta "Perro / Gato".
+Historia 2: agrega el sticker de preguntas o "Agrega la tuya".
+Historia 3: agrega el sticker de preguntas.
+Pon el sticker en el espacio libre bajo el texto.

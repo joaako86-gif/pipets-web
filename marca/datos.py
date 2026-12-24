@@ -1,0 +1,8 @@
+"""Datos que aparecen en las piezas. Completa los None y vuelve a correr scripts/marca.py"""
+NOMBRE = "Joaquín Jara-Quemada"
+CARGO = "Fundador"
+WHATSAPP = None   # ej. "+56 9 1234 5678"
+CORREO = None     # ej. "hola@pipets.cl"
+WEB = None        # ej. "pipets.cl"
+INSTAGRAM = "@pipets.cl"
+URL_QR = "https://www.instagram.com/pipets.cl"
