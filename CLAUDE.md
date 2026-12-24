@@ -118,3 +118,4 @@ Proveedores, productos y precios · fotos propias · teléfono y correo comercia
 - **Costos de proveedores:** nunca en este repositorio; viven en el Sistema Pipets.
 - **24-12-2026 · Fotos de ambiente:** 8 imágenes creadas con IA (Higgsfield, 6,75 créditos, aprobadas por Joaquín) en `prototipo/assets/img/`. Solo ambiente: sin productos ni clientes. La portada se cambia por la mascota oficial y los ganchos por reels propios.
 - **Mascota:** se elige entre los animales de Joaquín (Goku, Bombón y Lunita) a partir de sus fotos. No usar "Goku" como nombre público (marca de terceros).
+- **24-12-2026 · Fase C:** políticas en borrador (`envios`, `cambios`, `privacidad`, `terminos`), 2 guías y datos para Google. Nada legal se publica sin abogado: preguntas en `docs/fase-c.md`.

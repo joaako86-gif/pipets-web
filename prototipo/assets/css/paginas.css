@@ -87,3 +87,9 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-4);
 .gancho__resp { padding: var(--space-4) 20px 24px; color: #FFFDF9; display: grid; gap: var(--space-4); justify-items: start; }
 @media (min-width: 900px) { .ganchos { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); overflow: visible; align-items: start; } }
 .criterio-corto--foto > div { justify-items: start; } @media (min-width: 820px) { .criterio-corto--foto { grid-template-columns: 1.1fr .9fr; gap: var(--space-8); } }
+
+/* Políticas y guías */
+.legal h2 { padding-top: var(--space-4); border-top: 1px solid var(--color-borde); width: 100%; } .legal .bajada { max-width: none; }
+.tabla { width: 100%; overflow-x: auto; } .tabla table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: var(--text-sm); } .tabla th, .tabla td { text-align: left; vertical-align: top; padding: var(--space-3); border-bottom: 1px solid var(--color-borde); } .tabla th { font-weight: var(--peso-semi); }
+.guia h2 { font-size: var(--text-lg); line-height: var(--leading-snug); } .guia:hover h2 { text-decoration: underline; text-underline-offset: .18em; } .guia .foto img { object-position: 50% 45%; }
+@media (max-width: 599px) { .tabla table { min-width: 0; } .tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .tabla tr { display: grid; gap: var(--space-1); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-borde); } .tabla td { padding: 0; border: 0; display: block; } .tabla td:first-child { font-weight: var(--peso-semi); } }
