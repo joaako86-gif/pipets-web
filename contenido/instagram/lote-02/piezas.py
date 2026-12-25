@@ -4,15 +4,15 @@ f = lambda foto, titulo, etiqueta="", cuerpo="", pos="50% 50%", alto=1350: dict(
 n = lambda i, t, c: dict(tipo="filtro", numero=str(i), titulo=t, cuerpo=c)
 c = lambda t, x: dict(tipo="cierre", titulo=t, cuerpo=x)
 CARRUSELES = [
- dict(id="01-no-va-en-su-plato", titulo="Lo que no va en su plato esta noche", laminas=[
-  f("plato.jpg", "Te va a mirar así toda la cena.", "Nochebuena", "Lo que no va en su plato, aunque insista."),
+ dict(id="01-no-va-en-su-plato", titulo="Lo que no va en su plato en las fiestas", laminas=[
+  f("plato.jpg", "Te va a mirar así toda la cena.", "Fiestas de fin de año", "Lo que no va en su plato, aunque insista."),
   n(1, "Chocolate.", "Tampoco pan de pascua ni queques con cacao. El más amargo es el más riesgoso."),
   n(2, "Uvas y pasas.", "Revisa el pan de pascua y la ensalada. No hay una cantidad que se considere segura."),
   n(3, "Cebolla y ajo.", "Crudos o cocidos. Ojo con el pavo, los adobos y las salsas."),
   n(4, "Huesos cocidos y alcohol.", "Bota los huesos en una bolsa cerrada y deja los vasos fuera de su alcance."),
   n(5, "Dulces sin azúcar.", "Algunos llevan xilitol, un endulzante peligroso para los perros. Revisa la etiqueta."),
   c("¿Comió algo de esto?", "Llama a su veterinario y dile qué comió, cuánto y a qué hora. No esperes a ver síntomas.")],
-  caption="Esta noche te va a mirar así. Resiste 👀\n\nLo que no va en su plato:\n• Chocolate\n• Uvas y pasas, también las del pan de pascua\n• Cebolla y ajo, crudos o cocidos\n• Huesos cocidos y alcohol\n• Dulces sin azúcar con xilitol\n\nSi comió algo de la lista, llama a su veterinario sin esperar síntomas.\n\nMándaselo a quien siempre le da comida por debajo de la mesa." + IA + "\n\n#Pipets #PerrosChile #GatosChile #Nochebuena #MascotasChile"),
+  caption="En las cenas de estos días te va a mirar así. Resiste 👀\n\nLo que no va en su plato:\n• Chocolate\n• Uvas y pasas, también las del pan de pascua\n• Cebolla y ajo, crudos o cocidos\n• Huesos cocidos y alcohol\n• Dulces sin azúcar con xilitol\n\nSi comió algo de la lista, llama a su veterinario sin esperar síntomas.\n\nMándaselo a quien siempre le da comida por debajo de la mesa." + IA + "\n\n#Pipets #PerrosChile #GatosChile #FinDeAño #MascotasChile"),
  dict(id="02-navidad", titulo="Navidad", laminas=[f("juntos.jpg", "El mejor regalo ya vive contigo.", "Feliz Navidad", pos="38% 50%")],
   caption="Hoy no hay nada que comprar. Hay siesta 🎄\n\nFeliz Navidad de parte de Pipets.\n\n¿Con quién estás pasando el día? Muéstranos su foto en comentarios." + IA + "\n\n#Pipets #FelizNavidad #PerrosChile #GatosChile"),
  dict(id="05-leer-la-etiqueta", titulo="Cómo leer la etiqueta", laminas=[
